@@ -32,15 +32,27 @@ const lockOf=(t,i)=>{if(sv.all)return'';if(t===4)return total()<(BACKSTAR[i]||0)
 let scr='load',actors=[],G=null,ts=1,edit=0,dressTab=0,duel=false,gold=null,snaps={};
 const SCR=['load','title','lobby','map','dress','story'];
 const show=n=>{scr=n;SCR.forEach(k=>$('#'+k).hidden=k!==n);$('#hud').hidden=n!=='hud'};
-const clearActors=()=>{actors.forEach(a=>{W.scene.remove(a.f.g);a.f.dispose()});actors=[];if(gold){W.scene.remove(gold);gold=null}};
+let poster=null;
+const clearActors=()=>{if(poster){W.scene.remove(poster.g);poster=null}actors.forEach(a=>{W.scene.remove(a.f.g);a.f.dispose()});actors=[];if(gold){W.scene.remove(gold);gold=null}};
 const actor=(look,x,z,s,ry,boss=false)=>{const a={f:makeFig(look,boss),x,y:0,z,s,ry,e:'idle',vy:0,look,boss,vis:true};W.scene.add(a.f.g);actors.push(a);return a};
 const full=()=>({x:0,y:0,w:innerWidth,h:innerHeight}),wide=()=>innerWidth>=900||(innerWidth>innerHeight&&innerWidth>=700);
 const snap=(look,e,b,ry)=>snaps[JSON.stringify(look)+e]||(snaps[JSON.stringify(look)+e]=W.snap(look,e,b,b?320:200,ry));
 const flash=()=>{if(calm)return;const f=$('#flash');f.style.transition='none';f.style.opacity=.85;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition='';f.style.opacity=0}))};
 function reset3d(){endBattle();clearActors();W.orbit.yaw=W.orbit.pitch=0;W.slip.visible=W.walls.visible=false}
 
-function toTitle(){reset3d();show('title');W.setArena(6);const o=[[2,0,5],[4,1,1],[3,5,2],[8,4,3],[11,2,4]];o.forEach(([a,c,h],i)=>{const q=(i-2)*.62;const k=actor({a,c,t:i%5,h},Math.sin(q)*3.5,1.9-Math.abs(i-2)*1.25,1.35,-q*.3);k.y=6+i*1.4;k.drop=true;k.e=['laugh','aim','idle','laugh','win'][i]});
- W.safe=()=>({x:0,y:innerHeight*(wide()?.36:.38),w:innerWidth,h:innerHeight*.5});W.go({x:0,y:.9,z:.6,yaw:0,pitch:.3,w:9.6,h:5.4},true)}
+// 첫 화면: 달밤의 궁궐, 거대한 황금 각도기와 묘왕 앞에 선 열두 띠 영웅들
+function toTitle(){reset3d();show('title');W.setArena(5);Sound.play('lobby');const up=!wide(),P0=new T.Group(),add=(m,x,y,z)=>{m.position.set(x,y,z);P0.add(m);return m},bm=o=>new T.MeshBasicMaterial({fog:false,toneMapped:false,depthWrite:false,transparent:true,...o});poster={g:P0};
+ const glow=canvasTex(256,256,c=>{const g=c.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'#fff6c8');g.addColorStop(.3,'#ffcf6acc');g.addColorStop(.62,'#b65bff44');g.addColorStop(1,'#5a2fd000');c.fillStyle=g;c.fillRect(0,0,256,256)}),rays=canvasTex(512,512,c=>{c.translate(256,256);for(let i=0;i<18;i++){const a=i*TAU/18,w=.075+(i%3)*.035,g=c.createRadialGradient(0,0,20,0,0,256);g.addColorStop(0,'#ffe9a8');g.addColorStop(1,'#ffb84a00');c.fillStyle=g;c.beginPath();c.moveTo(0,0);c.arc(0,0,256,a-w,a+w);c.fill()}});
+ const cy=up?6.2:6.4;add(new T.Mesh(new T.PlaneGeometry(34,34),bm({map:glow,opacity:.62})),0,cy,-19);poster.rays=add(new T.Mesh(new T.PlaneGeometry(54,54),bm({map:rays,color:'#c77bff',opacity:.3,blending:T.AdditiveBlending})),0,cy,-18);
+ const G0=makeGold();G0.scale.setScalar(up?3.3:3.7);poster.gold=add(G0,0,up?1.2:.4,-7.4);W.scene.add(P0);
+ // 뒤에서 내려다보는 묘왕과 부하 대장들
+ const boss=(i,x,y,z,s,ry)=>{const k=actor(STAGES[i].look,x,z,s,ry,true);k.y=y;k.e='idle';k.bob=y;return k};
+ // 폰에서는 로고에 가려지므로 뒤쪽 악당은 넓은 화면에만
+ if(!up){boss(5,0,.75,-5.6,3.6,0);[[4,-5.4,0],[3,5.4,1],[2,-8.4,2],[1,8.4,3]].forEach(([i,x])=>boss(i,x,-.7,-5,2.3,-x*.045))}
+ // 앞줄 영웅: 한가운데는 내 캐릭터
+ const me=sv.p[0],o=[[4,1,1],[3,5,2],[8,4,3],[11,2,4],[2,0,5],[10,3,0]].filter(q=>q[0]!==me.a).slice(0,4),L=[{...o[0]},me,{...o[1]}];const sp=up?[[-2.05,.9,1.5],[2.05,.9,1.5],[-3.1,-1.5,1.2],[3.1,-1.5,1.2]]:[[-2.35,1,1.5],[2.35,1,1.5],[-4.1,-.9,1.3],[4.1,-.9,1.3]];
+ const hero=(l,x,z,s,i,e)=>{const k=actor(l,x,z,s,-x*.12);k.y=7+i*2.1;k.drop=true;k.e=e;return k};hero(me,0,2.5,up?2:2.05,0,'attack');o.forEach(([a,c,h],i)=>hero({a,c,t:(i+1)%5,h},...sp[i],i*.6+.7,['aim','win','laugh','attack'][i]));
+ W.board.visible=true;W.safe=()=>up?{x:0,y:innerHeight*.4,w:innerWidth,h:innerHeight*.46}:{x:innerWidth*.42,y:innerHeight*.05,w:innerWidth*.56,h:innerHeight*.9};W.go(up?{x:0,y:1.75,z:.8,yaw:0,pitch:.13,w:7.4,h:6}:{x:0,y:3.25,z:.8,yaw:0,pitch:.1,w:9.8,h:9.4},true)}
 function toLobby(){if(G||scr!=='map'){reset3d();W.setArena(6);const a=actor(sv.p[0],0,.6,2.1,0);a.e='idle';a.hero=true}
  show('lobby');Sound.play('lobby');$('#lbName').textContent=ZOO[sv.p[0].a].n+' 선수';$('#lbStar').innerHTML=STAR(1)+`${total()} / 18`;
  W.safe=()=>wide()?{x:0,y:60,w:innerWidth,h:innerHeight-270}:{x:0,y:70,w:innerWidth,h:innerHeight-320};W.go({x:0,y:2.1,z:.6,yaw:0,pitch:.16,w:5.4,h:5.8})}
@@ -335,6 +347,7 @@ function frame(ms){requestAnimationFrame(frame);tick(ms)}
 let slowN=0,seen=0;function adapt(d){if(++seen<40||d>.3)return;slowN=lerp(slowN,d>.03?1:0,.03);if(slowN>.7){const p=W.R.getPixelRatio();if(p>.9){W.R.setPixelRatio(Math.max(.85,p*.8));slowN=0;seen=0}}}
 function tick(ms){adapt(ms/1000-lt);const t=ms/1000,dt=Math.min(.05,Math.max(0,t-lt));lt=t;const cy=W.cam.yw||0,cp=W.cam.p||0;
  for(const a of actors){if(a.drop){a.vy-=30*dt;a.y+=a.vy*dt;if(a.y<=0){a.y=0;if(a.vy<-5){W.shake(a.boss?.9:.15);sfx.drop(a.boss?1:.4);W.puff(a.x,.1,a.z,a.boss?26:8,['#fff','#ffe9b8'],{v:a.boss?6:3});a.vy*=-.28}else{a.vy=0;a.drop=false}}}const g=a.f.g;g.visible=a.vis;g.position.set(a.x,a.y,a.z);g.scale.setScalar(a.s*.9);g.rotation.y=a.ry+(a.hero?Math.sin(t*.5)*.18:0);a.f.anim(t,a.e||'idle',0)}
+ if(poster){poster.rays.rotation.z=t*.05;poster.gold.rotation.y=Math.sin(t*.5)*.12;W.orbit.yaw=calm?0:Math.sin(t*.35)*.07;for(const a of actors)if(a.bob!==undefined)a.y=a.bob+Math.sin(t*.9+a.x)*.07;if(Math.random()<.25)W.puff((Math.random()-.5)*11,-.5,(Math.random()-.5)*5,1,['#ffd257','#ff9a3e','#fff2b0'],{v:1.2,g:-1.3,l:2.6,s:.07})}
  if(gold){gold.rotation.y=Math.sin(t*1.2)*.5;gold.position.y+=Math.sin(t*2)*.002;for(const m of gold.children){const v=m.userData.v;if(v){m.position.x+=v[0]*dt;m.position.y+=v[1]*dt;m.position.z+=v[2]*dt;m.rotation.z+=dt*4;v[1]-=6*dt}}}
  if(G){if(slowT>0){slowT-=dt;if(slowT<=0)ts=1}const gd=dt*ts,paused=!!$('#re')&&!$('#modal').hidden&&!G.over;
   if(settle&&!paused){acc+=gd;let mv=true;while(acc>1/240&&mv&&settle){acc-=1/240;mv=step(G.s,1/240,env(),CB);collect()}if(!mv){acc=0;const r=settle;settle=null;r()}}
