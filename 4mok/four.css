@@ -76,3 +76,21 @@ header h2{text-shadow:0 3px 0 #35154a}
 .note{position:sticky;bottom:-2px;z-index:3;margin-top:auto}#stages{padding-bottom:12px}#clues span{max-height:50px}
 @media(min-width:700px){#clues span{max-height:62px}}
 .flr b,.flr small{text-shadow:0 0 3px #fff,0 0 5px #fff,0 0 8px #fff}
+/* 첫 화면: 전용 로고와 조명 */
+.mark{position:relative;z-index:1;margin:0;width:min(100%,calc(41vh*1.43),600px);pointer-events:none!important}.lg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 10px 12px #14052a99)}
+#load .mark{width:min(86vw,46vh)}#title{padding-top:max(14px,2.5vh);justify-content:flex-start}
+.lg .cd,.lg .wd,.lg .rb,.lg .tw{transform-box:fill-box;transform-origin:50% 50%}
+#title .cd{animation:cdrop .62s cubic-bezier(.3,0,.6,1) both,cbob 3.2s ease-in-out infinite;animation-delay:calc(.15s + var(--i)*.17s),calc(2.4s + var(--i)*.18s)}
+@keyframes cdrop{0%{transform:translateY(-620px)}55%{transform:translateY(0) scale(1.1,.86)}70%{transform:translateY(-34px) scale(.97,1.04)}85%{transform:none}92%{transform:translateY(-7px)}100%{transform:none}}
+@keyframes cbob{0%,30%,100%{transform:none}10%{transform:translateY(-20px) rotate(5deg)}20%{transform:scale(1.05,.94)}}
+#title .ln{animation:fadein .2s 1s both}#title .run{stroke-dasharray:100;animation:run .5s 1.05s ease-out both}@keyframes run{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}@keyframes fadein{0%{opacity:0}}
+#title .wd{animation:wpop .5s cubic-bezier(.2,1.9,.4,1) both;animation-delay:calc(1.25s + var(--i)*.1s)}@keyframes wpop{0%{transform:scale(0) rotate(-14deg)}}
+#title .rb{animation:rbo .4s 1.75s cubic-bezier(.2,1.4,.4,1) both}@keyframes rbo{0%{transform:scaleX(0);opacity:0}}
+.lg .tw{animation:twk 2.2s infinite;animation-delay:calc(2s + var(--i)*.43s)}@keyframes twk{0%,100%{transform:scale(1)}50%{transform:scale(.15) rotate(60deg)}}
+.rays{position:absolute!important;left:50%;top:24%;width:180vmax;height:180vmax;margin:-90vmax;pointer-events:none!important;background:repeating-conic-gradient(#ff9ed033 0 9deg,#0000 9deg 18deg);-webkit-mask:radial-gradient(#000 0,#000c 14%,#0000 36%);mask:radial-gradient(#000 0,#000c 14%,#0000 36%);animation:turn 60s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
+.fade{position:absolute!important;inset:0;pointer-events:none!important;background:linear-gradient(#1c0b45d9 0,#2b126066 34%,#0000 48%,#0000 72%,#1c0b45e6 100%)}
+#touch{animation:none;padding:0 0 max(58px,8vh);place-items:end center;text-shadow:none}
+#touch span{position:relative;font-size:clamp(23px,6.2vw,32px);line-height:1;color:#fff;text-shadow:0 2px 0 #35154a80;padding:17px 46px 20px;border:4px solid #fff;border-radius:50px;background:linear-gradient(#ff9fbd,#ff4f7f 58%,#ee3a70);box-shadow:inset 0 11px 0 -4px #ffffff66,0 0 0 4px #35154a,0 10px 0 1px #35154a,0 0 34px #ff6fa6;animation:gopop .5s 2.1s cubic-bezier(.2,1.7,.4,1) both,breath 1.5s 2.7s ease-in-out infinite;overflow:hidden}
+#touch:active span{translate:0 6px}@keyframes gopop{0%{transform:scale(0)}}@keyframes breath{50%{transform:scale(1.06)}}
+#title .mk{position:absolute;bottom:max(16px,2.4vh);color:#ffffffd9;font:400 16px/1 Jua,sans-serif}
+@media(min-width:900px),(orientation:landscape) and (min-width:700px){#title{display:block}#title .mark{position:absolute;left:4vw;top:44%;width:min(46vw,112vh);transform:translateY(-50%)}.rays{left:27vw;top:42%}.fade{background:linear-gradient(90deg,#1c0b45e0,#2b126080 40%,#0000 62%),linear-gradient(#0000 70%,#1c0b4599)}#touch{padding:0 0 7vh 4vw;display:block;text-align:left}#touch span{position:absolute;left:27vw;bottom:7.5vh;margin-left:-110px;width:220px;padding-inline:0;text-align:center;font-size:30px}#title .mk{left:auto;right:22px}}
