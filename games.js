@@ -9,6 +9,26 @@
    date : 올린 날. 14일 동안 '새 게임' 표시가 붙고, 최근 날짜가 앞에 옵니다. */
 const GAMES = [
   {
+    id: 'yut', name: '모 나와라! 도형 윷놀이', img: 'yut', big: true, tint: '#33358f', date: '2026-12-27',
+    url: 'https://heatlove-math.github.io/smartvibe/yut/',
+    post: '',
+    line: '도형 모양 윷판을 돌며 땅의 넓이와 둘레를 재어 집을 지어요.',
+    story: '계단 장터에서 용궁 거북배까지 윷 잔치를 떠나요. 땅마다 윷판 모양이 다르고, 나오는 도구와 깜짝 이벤트도 달라요.',
+    grades: [5], area: '도형과 측정', learn: ['다각형의 둘레', '다각형의 넓이'], find: '평행사변형 삼각형 마름모 사다리꼴 직사각형 보드게임',
+    people: '1~2명',
+    how: ['윷을 던져 십이지 말을 움직여요. 갈림길에서는 길을 골라요.', '땅의 넓이를 구하면 내 집이 생기고, 둘레를 구하면 도구가 나와요.', '내 말을 먼저 모두 집에 데려오면 이겨요.']
+  },
+  {
+    id: 'defense', name: '별빛 등대 수호대', img: 'defense', big: true, tint: '#0b3d5c', date: '2026-12-27',
+    url: 'https://heatlove-math.github.io/smartvibe/defense/',
+    post: '',
+    line: '몰려오는 수를 보고 십이지 수호대를 알맞게 세워 등대를 지켜요.',
+    story: '등대가 꺼지면 배들이 길을 잃어요. 약수와 배수, 분수, 큰 수, 넓이까지 네 바다를 돌며 몰려오는 어둠과 대장을 막아요.',
+    grades: [4, 5], area: '수와 연산', learn: ['약수와 배수', '분수의 뺄셈', '큰 수', '둘레와 넓이'], find: '디펜스 타워',
+    people: '1명',
+    how: ['예보를 보고 어떤 수가 몰려올지 살펴요.', '그 수를 막을 수 있는 동물을 골라 빛나는 섬에 세워요.', '상점에서 아이템을 사고, 갑옷을 갖춘 수호대로 키워요.']
+  },
+  {
     id: 'mudo', name: '십이지 무도대회', img: 'mudo', big: true, tint: '#5c1f45', date: '2026-12-27',
     url: 'https://heatlove-math.github.io/smartvibe/mudo/',
     post: '',
