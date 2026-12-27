@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>각도대장 알까기</title>
+<meta name="claude:search" content="각도대장 알까기. 초등 4학년 각도 단원을 활용한 3D 알까기 게임. 십이지 캐릭터 돌을 골라 꾸미고 각도기로 잰 각도를 넣어 상대 돌을 바둑판 밖으로 밀어낸다. 이야기를 따라 여섯 대장을 깨는 모험과 한 기기로 하는 2인 대결, 각도 조건 카드, 각도 문제, 배경음악과 효과음이 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="3D 알까기 판"></canvas>
+
+<section id="load" class="scr"><h1 class="logo"><b data-t="각도대장">각도대장</b><b class="l2" data-t="알까기">알까기</b></h1><div class="bar"><i></i></div><p id="loadT">돌을 닦는 중…</p></section>
+
+<section id="title" class="scr" hidden><h1 class="logo"><b data-t="각도대장">각도대장</b><b class="l2" data-t="알까기">알까기</b><em>황금 각도기를 찾아서</em></h1><button id="touch">화면을 눌러 시작</button><p class="mk">SmartVibe</p></section>
+
+<section id="lobby" class="scr" hidden>
+ <header><div class="tag" id="lbName"></div><div class="tag" id="lbStar"></div><button class="ic" data-go="set" aria-label="설정"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></button></header>
+ <nav><button class="btn big red" data-go="map"><b>모험</b><small>여섯 대장 깨기</small></button><button class="btn big blue" data-go="duel"><b>2인 대결</b><small>한 기기로 번갈아</small></button><button class="btn yel" data-go="dress"><b>캐릭터 꾸미기</b></button></nav>
+</section>
+
+<section id="map" class="scr sheet" hidden>
+ <header><button class="ic" data-go="lobby" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2>모험</h2><button class="tag" id="replay">이야기 처음부터</button></header>
+ <div class="gold"><svg id="pieces" viewBox="0 0 220 118" aria-hidden="true"></svg><p id="piecesT"></p></div>
+ <div id="stages"></div>
+</section>
+
+<section id="dress" class="scr" hidden>
+ <header><button class="ic" id="drBack" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2 id="drT">꾸미기</h2></header>
+ <div class="tray"><div class="tabs" id="who" hidden></div><div class="tabs" id="tabs"></div><div class="grid" id="opts"></div><div class="duelbar" id="duelbar" hidden><label for="arenaS">무대</label><select id="arenaS"></select><label for="cntS">돌</label><select id="cntS"><option value="3">3개</option><option value="5" selected>5개</option></select><button class="btn red" id="duelGo">대결 시작</button></div></div>
+</section>
+
+<section id="story" class="scr" hidden><button class="tag" id="skip">건너뛰기</button><div class="dlg"><b id="who2"></b><p id="line" aria-live="polite"></p><i></i></div></section>
+
+<section id="hud" hidden>
+ <div class="pl" id="pl0"><div class="win"></div><b class="nm"></b><div class="pips"></div><span class="say"></span></div>
+ <div class="pl r" id="pl1"><div class="win"></div><b class="nm"></b><div id="ult" hidden></div><div class="pips"></div><span class="say"></span></div>
+ <div id="mid"><button class="ic" id="pause" aria-label="잠시 멈춤"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button class="ic" id="view" aria-label="시점 바꾸기"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button></div>
+ <div id="ev" hidden></div>
+ <div id="ctl">
+  <p id="hint" aria-live="polite"></p>
+  <div id="cards"></div>
+  <div id="pad">
+   <div id="pow" role="group" aria-label="힘"><button data-p="5" aria-label="힘 5"></button><button data-p="4" aria-label="힘 4"></button><button data-p="3" aria-label="힘 3"></button><button data-p="2" aria-label="힘 2"></button><button data-p="1" aria-label="힘 1"></button><b>힘 <span id="pwN">3</span></b></div>
+   <div id="ang"><div id="dialBox" role="slider" tabindex="0" aria-label="각도" aria-valuemin="1" aria-valuemax="179"><svg id="dial" viewBox="0 0 260 140" aria-hidden="true"><g id="dialS"></g><g id="dialN"></g></svg><div id="dialHit"></div></div><button data-d="-1" aria-label="1도 줄이기">−</button><output id="deg"></output><button data-d="1" aria-label="1도 늘리기">+</button></div>
+   <button id="fire"><i></i><b>발사</b></button>
+  </div>
+ </div>
+</section>
+<div id="pops"></div>
+<div id="banner"><div><b></b><small></small></div></div>
+<div id="vs" hidden><div class="half a"><div class="win" data-f="0"></div><b></b></div><div class="half b"><div class="win" data-f="1"></div><b></b></div><i>VS</i></div>
+<div id="cut" hidden><div class="win" data-f="1"></div><p><b></b><small></small></p></div>
+<div id="vig"></div><div id="flash"></div>
+<div id="modal" hidden><div id="box" role="dialog" aria-modal="true"></div></div>
+
+<script src="three.min.js"></script>
+<script src="audio.js"></script>
+<script src="models.js"></script>
+<script src="world.js"></script>
+<script src="story.js"></script>
+<script src="quiz.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

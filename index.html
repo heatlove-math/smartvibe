@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>SmartVibe 수학게임</title>
+<meta name="claude:search" content="초등 수학게임을 한곳에 모은 홈페이지. 게임마다 대표 그림, 설명, 학년, 배우는 내용, 인원이 카드로 나오고 학년·영역·검색으로 찾는다. 카드를 누르면 놀이 방법과 QR 코드, 주소 복사, 게임 시작 버튼이 있고 자세한 내용은 창 안의 버튼으로 블로그 글에 이어진다. 학년별 시리즈와 개념 게임으로 나뉜다. 흰 바탕에 3D 게임 화면이 크게 나오는 게임 포털, 게임 모음 사이트.">
+<meta name="description" content="초등 3~6학년 수학게임을 모은 곳. 나눗셈의 나머지, 각도, 배수와 약수, 분수를 게임으로 연습해요. 설치 없이 바로 시작합니다.">
+<meta property="og:title" content="SmartVibe 수학게임">
+<meta property="og:description" content="학년과 단원에 맞는 수학게임을 골라 바로 시작하세요.">
+<meta property="og:image" content="https://heatlove-math.github.io/smartvibe/img/og.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131316);--ink:light-dark(#17171b,#f4f4f6);--sub:light-dark(#5a5a64,#b0b0bb);--line:light-dark(#dedee4,#36363f);--soft:light-dark(#f3f3f6,#212127);--go:#ffd02e;--on:#17171b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}img{display:block;max-width:100%}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;font-weight:800;letter-spacing:-.03em}
+button,input,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #2f7bff;outline-offset:3px}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.b.go{background:var(--go);color:var(--on)}.b.go:hover{background:#ffdb5c}
+.b.off{background:var(--soft);color:var(--sub);cursor:default}
+.b.ln{border:1px solid var(--line)}.b.ln:hover{background:var(--soft)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:relative;background:#241052;color:#fff}
+#top header{position:absolute;inset:0 0 auto;z-index:2}
+#top header .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+#top header a{text-decoration:none;font-weight:600;padding:10px 0}
+#top header .lg{font-size:21px;font-weight:800;letter-spacing:-.03em}
+#top nav{display:flex;gap:26px}
+#hero{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#hero::-webkit-scrollbar{display:none}
+#hero article{flex:0 0 100%;scroll-snap-align:start;position:relative;height:clamp(460px,46vw,640px);display:flex;align-items:flex-end;background:var(--t);overflow:hidden}
+#hero picture,#hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero picture{left:12%;width:88%}
+#hero article::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--t) 13%,transparent 58%),linear-gradient(0deg,var(--t),transparent 34%),linear-gradient(180deg,color-mix(in srgb,var(--t) 75%,transparent),transparent 20%)}
+#hero .w{margin-block:0;position:relative;z-index:1;width:100%;padding-bottom:122px}
+#hero h1,#hero h2{font-size:clamp(36px,5vw,60px);line-height:1.08;font-weight:800;letter-spacing:-.04em;max-width:9em}
+#hero p{font-size:clamp(16px,1.5vw,19px);max-width:22em;margin:14px 0 22px}
+#hero .bt{display:flex;gap:10px;flex-wrap:wrap}
+#hero .ln{white-space:nowrap;border-color:#ffffff80;background:#0000002e}#hero .ln:hover{background:#00000055}
+#pick{position:absolute;inset:auto 0 22px;z-index:2}
+#pick .w{display:flex;gap:10px;align-items:center}
+#th{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}#th::-webkit-scrollbar{display:none}
+#pick .t{width:104px;height:65px;padding:0;border-radius:10px;overflow:hidden;border:3px solid transparent;opacity:.72;flex:none;transition:opacity .2s}
+#pick .t img{width:100%;height:100%;object-fit:cover}
+#pick .t:hover{opacity:1}#pick .t[aria-current=true]{border-color:#fff;opacity:1}
+#pick .ar{margin-left:auto;display:flex;gap:8px}
+#pick .ar button{width:48px;height:48px;border-radius:50%;background:#fff;color:#17171b;display:grid;place-items:center}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){
+ #top header .w{height:60px}#top nav{gap:16px;font-size:15px}#top .bl{display:none}#top header .lg{font-size:18px}
+ #hero article{height:min(600px,150vw)}#hero picture{left:0;width:100%;height:78%}
+ #hero article::after{background:linear-gradient(0deg,var(--t) 36%,transparent 62%),linear-gradient(180deg,color-mix(in srgb,var(--t) 75%,transparent),transparent 18%)}
+ #hero .w{padding-bottom:86px}#hero p{margin:8px 0 16px}
+ #pick{bottom:16px}#pick .t{width:76px;height:50px}#pick .ar{display:none}
+}
+</style>
+<section id="top">
+ <header><div class="w"><a class="lg" href="#top">SmartVibe 수학게임</a><nav><a href="#games">게임</a><a href="#class">수업에서 쓰기</a><a class="bl" href="https://smartvibe-edu.blogspot.com" target="_blank" rel="noopener">블로그</a></nav></div></header>
+ <div id="hero" tabindex="0" aria-label="추천 게임"></div>
+ <div id="pick"><div class="w"></div></div>
+</section>
+
+<style>
+#games{padding-block:clamp(44px,6vw,80px)}
+#games .hd{display:flex;align-items:end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+#find{position:relative;flex:0 1 340px}
+#find svg{position:absolute;left:14px;top:13px;color:var(--sub);pointer-events:none}
+#q{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px 0 46px;font-size:16px}
+#q::placeholder{color:var(--sub)}
+#flt{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 28px}
+#flt div{display:flex;gap:6px;flex-wrap:wrap}
+#flt button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--soft);font-weight:600}
+#flt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(32px,4vw,48px) 28px}
+.list li{position:relative;display:flex;flex-direction:column}
+.list .im{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:var(--soft)}
+.list .im img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.list li:hover .im img{transform:scale(1.035)}
+.list .nw{display:inline-block;vertical-align:3px;margin-left:10px;background:var(--go);color:var(--on);font-weight:700;font-size:13px;line-height:1;letter-spacing:0;padding:6px 9px;border-radius:7px}
+.list h3{font-size:23px;line-height:1.25;letter-spacing:-.03em;font-weight:800;margin:18px 0 4px}
+.list h3 button{padding:0;font-weight:inherit;text-align:left;letter-spacing:inherit}
+.list h3 button::after{content:"";position:absolute;inset:0;border-radius:18px}
+.list li p{color:var(--sub)}
+.ft{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:15px;font-weight:600;margin:10px 0 16px}
+.ft span+span::before{content:"·";margin-right:8px;color:var(--sub)}
+.list .bt{margin-top:auto;display:flex;gap:10px;position:relative;z-index:1;pointer-events:none}.list .bt>*{pointer-events:auto}
+#gr{margin-top:clamp(48px,6vw,72px)}#l2{grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));column-gap:20px}#l2 .b{padding:0 16px}
+.gt{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
+#none{padding:56px 20px;text-align:center;background:var(--soft);border-radius:18px}#none button{margin-top:14px;background:var(--bg)}
+</style>
+<section id="games"><div class="w">
+ <div class="hd"><h2>모든 게임</h2><label id="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="분수, 각도처럼 찾기" aria-label="게임 찾기" autocomplete="off"></label></div>
+ <div id="flt"><div id="fg" role="group" aria-label="학년"></div><div id="fa" role="group" aria-label="영역"></div></div>
+ <div id="gs"><h3 class="gt">개념 하나를 집중해서</h3><ul class="list" id="l1"></ul></div>
+ <div id="gr"><h3 class="gt">학년별 십이지 시리즈</h3><ul class="list" id="l2"></ul></div>
+ <div id="none" hidden><p>찾는 게임이 아직 없어요.</p><button class="b ln" id="reset">모든 게임 보기</button></div>
+</div></section>
+
+<style>
+#class{background:var(--go);color:#17171b;padding-block:clamp(44px,6vw,76px)}
+#class .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 56px}
+#class ul{display:grid;gap:22px}
+#class li{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:center}
+#class li svg{width:56px;height:56px;padding:14px;border-radius:14px;background:#17171b;color:var(--go);stroke-width:2}
+#class b{font-size:19px;letter-spacing:-.02em}
+@media(max-width:760px){#class .g{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:34px;font-size:15px;color:var(--sub)}footer .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 24px}
+footer a{padding:10px 0}
+@media(max-width:480px){#flt div{gap:5px}#flt button{padding:0 12px;font-size:15px}}
+</style>
+<section id="class"><div class="w g">
+ <h2>수업에서<br>바로 쓰기</h2>
+ <ul>
+  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM20 14v6h-6"/></svg><p><b>QR을 화면에 띄우기</b><br>게임 그림을 누르면 QR이 나와요. 학생이 태블릿으로 찍으면 바로 열려요.</p></li>
+  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 6l1-1"/></svg><p><b>게임 주소만 보내기</b><br>게임마다 주소가 따로 있어요. 주소를 복사해 학급 게시판에 붙이면 돼요.</p></li>
+  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM9 20h6M12 16v4"/></svg><p><b>설치 없이 열기</b><br>컴퓨터, 태블릿, 휴대폰의 인터넷 창에서 그대로 실행돼요.</p></li>
+ </ul>
+</div></section>
+<footer><div class="w"><span>만든 이 SmartVibe</span><span><a href="https://smartvibe-edu.blogspot.com" target="_blank" rel="noopener">블로그</a>&ensp;<a href="https://www.instagram.com/smartvibe_edu" target="_blank" rel="noopener">인스타그램 @smartvibe_edu</a></span></div></footer>
+
+<style>
+dialog{border:0;padding:0;margin:auto;width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 32px);border-radius:22px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0b0b10b8}body:has(dialog[open]){overflow:hidden}
+#d .im{aspect-ratio:21/9;width:100%;object-fit:cover;object-position:top}
+#dx{position:absolute;right:14px;top:14px;width:48px;height:48px;border-radius:50%;background:#fff;color:#17171b;display:grid;place-items:center}
+#d .in{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px 40px;padding:clamp(20px,3.4vw,36px)}
+#d h3{font-size:17px;margin:22px 0 8px}#d h2+p{margin-top:10px}
+#d ol{counter-reset:n;display:grid;gap:10px}#d ol li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:12px}
+#d ol li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;display:grid;place-items:center}
+#d .ln2{display:flex;flex-wrap:wrap;gap:8px}#d .ln2 li{background:var(--soft);border-radius:8px;padding:5px 12px;font-weight:600;font-size:15px}
+#d aside{display:grid;gap:10px;align-content:start}#qr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}#qr svg{display:block;width:100%;height:auto}
+#d .bg{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:14px;padding:16px 18px}#d .bg p{flex:1 1 230px;font-size:15px}#d .bg .b{background:var(--ink);color:var(--bg);padding:0 18px}#d .bg .no{background:none;border:1px solid var(--line);color:var(--sub)}
+#d aside p{font-size:14px;color:var(--sub);text-align:center}
+@media(max-width:700px){#d .im{aspect-ratio:16/10}#d .in{grid-template-columns:minmax(0,1fr)}#qr{width:190px;justify-self:center}}
+</style>
+<dialog id="d" aria-labelledby="dn"></dialog>
+
+<script src="games.js"></script>
+<script src="qrcode.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const AR=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const all=[...GAMES].sort((a,b)=>b.date.localeCompare(a.date)),big=all.filter(g=>g.big);
+const fresh=g=>!g.series&&(Date.now()-new Date(g.date+'T00:00'))/864e5<14;
+const more=g=>`<button class="b ln" data-o="${esc(g.id)}">자세히 보기</button>`;
+const blog=g=>`<div class="bg"><p><b>더 자세한 설명은 블로그에</b><br>${g.post?'화면 그림과 함께 사용 방법, 수업 활용법을 볼 수 있어요.':'사용 방법과 수업 활용법을 정리하고 있어요.'}</p>${g.post?`<a class="b" href="${esc(g.post)}" target="_blank" rel="noopener">블로그에서 자세한 내용 보기</a>`:'<span class="b no">블로그 글 준비 중</span>'}</div>`;
+const gr=g=>{const a=g.grades;return(a.length>1&&a.at(-1)-a[0]===a.length-1?`${a[0]}~${a.at(-1)}`:a.join('·'))+'학년'};
+const go=g=>g.url?`<a class="b go" href="${esc(g.url)}" target="_blank" rel="noopener">게임 시작</a>`:'<span class="b off">곧 열려요</span>';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* 첫 화면 */
+const hero=$('#hero');
+hero.innerHTML=big.map((g,i)=>{const h=i?'h2':'h1';return`<article style="--t:${esc(g.tint)}"><picture><source media="(max-width:700px)" srcset="img/${esc(g.img)}-tall.webp"><img src="img/${esc(g.img)}-wide.webp" alt="${esc(g.name)} 게임 장면"${i?' loading="lazy"':''}></picture><div class="w"><${h}>${esc(g.name)}</${h}><p>${esc(g.line)}</p><div class="bt">${go(g)}${more(g)}</div></div></article>`}).join('');
+$('#pick .w').innerHTML='<div id="th">'+big.map((g,i)=>`<button class="t" data-i="${i}" aria-label="${esc(g.name)} 보기"><img src="img/${esc(g.img)}-card.webp" alt=""></button>`).join('')+`</div><div class="ar"><button data-s="-1" aria-label="이전 게임">${AR('m15 5-7 7 7 7')}</button><button data-s="1" aria-label="다음 게임">${AR('m9 5 7 7-7 7')}</button></div>`;
+let cur=0;
+const mark=()=>{cur=Math.round(hero.scrollLeft/hero.clientWidth)||0;document.querySelectorAll('#pick .t').forEach((b,i)=>b.setAttribute('aria-current',i===cur));const b=$('#th').children[cur];if(b)$('#th').scrollLeft=b.offsetLeft-$('#th').offsetLeft-120};
+const to=i=>hero.scrollTo({left:(i+big.length)%big.length*hero.clientWidth,behavior:calm?'auto':'smooth'});
+hero.addEventListener('scroll',mark,{passive:true});addEventListener('resize',()=>hero.scrollTo({left:cur*hero.clientWidth}));mark();
+$('#pick').onclick=e=>{const b=e.target.closest('button');if(b)to(b.dataset.i?+b.dataset.i:cur+ +b.dataset.s)};
+hero.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();to(cur+k)}};
+
+/* 목록 */
+const f={g:0,a:''},q=$('#q');
+const areas=[...new Set(all.map(g=>g.area))],grades=[...new Set(all.flatMap(g=>g.grades))].sort();
+$('#fg').innerHTML=[0,...grades].map(n=>`<button data-g="${n}">${n?n+'학년':'전체'}</button>`).join('');
+$('#fa').innerHTML=areas.map(a=>`<button data-a="${esc(a)}">${esc(a)}</button>`).join('');
+const draw=()=>{
+ const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const r=all.filter(g=>(!f.g||g.grades.includes(f.g))&&(!f.a||g.area===f.a)&&w.every(x=>[g.name,g.line,g.story,g.area,g.find||'',...Object.values(g.units||{}).flat(),...g.learn,...g.grades.map(n=>n+'학년')].join(' ').toLowerCase().includes(x)));
+ const li=g=>`<li><div class="im"><img src="img/${esc(g.img)}-card.webp" alt="" loading="lazy"></div><h3><button data-o="${esc(g.id)}">${esc(g.name)}</button>${fresh(g)?'<span class="nw">새 게임</span>':''}</h3><p>${esc(g.line)}</p><div class="ft"><span>${gr(g)}</span><span>${esc(g.learn[0])}</span><span>${esc(g.people)}</span></div><div class="bt">${go(g)}${more(g)}</div></li>`;
+ for(const[box,ul,s]of[['#gs','#l1',0],['#gr','#l2',1]]){const m=r.filter(g=>!!g.series==!!s);$(ul).innerHTML=m.map(li).join('');$(box).hidden=!m.length}
+ $('#none').hidden=!!r.length;
+ document.querySelectorAll('#fg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===f.g));
+ document.querySelectorAll('#fa button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===f.a));
+};
+$('#fg').onclick=e=>{const b=e.target.closest('button');if(b){f.g=+b.dataset.g;draw()}};
+$('#fa').onclick=e=>{const b=e.target.closest('button');if(b){f.a=f.a===b.dataset.a?'':b.dataset.a;draw()}};
+q.oninput=draw;$('#reset').onclick=()=>{f.g=0;f.a='';q.value='';draw()};
+draw();
+
+/* 자세히 */
+const d=$('#d');
+const open=g=>{
+ let qr='';if(g.url){const c=qrcode(0,'M');c.addData(g.url);c.make();qr=c.createSvgTag({cellSize:4,margin:0,scalable:true})}
+ d.innerHTML=`<img class="im" src="img/${esc(g.img)}-card.webp" alt=""><button id="dx" aria-label="닫기">${AR('M6 6l12 12M18 6 6 18')}</button><div class="in"><div><h2 id="dn">${esc(g.name)}</h2><p>${esc(g.story)}</p><div class="ft"><span>${gr(g)}</span><span>${esc(g.area)}</span><span>${esc(g.people)}</span></div>${blog(g)}${g.units?Object.entries(g.units).map(([k,v])=>`<h3>${esc(k)}</h3><ul class="ln2">${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''):`<h3>배우는 내용</h3><ul class="ln2">${g.learn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}<h3>놀이 방법</h3><ol>${g.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><aside>${go(g)}${g.url?`<button class="b ln" id="cp">주소 복사</button><div id="qr">${qr}</div><p>카메라로 찍으면 게임이 열려요</p>`:''}</aside></div>`;
+ d.scrollTop=0;if(!d.open)d.showModal();$('#dx').onclick=()=>d.close();
+ const c=$('#cp');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(g.url);c.textContent='복사했어요'}catch(e){c.textContent='복사가 안 돼요'}setTimeout(()=>c.textContent='주소 복사',1800)};
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)open(all.find(g=>g.id===b.dataset.o))});
+d.onclick=e=>{if(e.target===d)d.close()};
+}
+</script>
+</body>
+</html>

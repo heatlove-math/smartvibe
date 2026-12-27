@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>십이지 비트</title>
+<meta name="claude:search" content="초등 수학 리듬게임. 배수 비트와 약수 비트에서는 다가오는 수를 보고 알맞은 버튼을 눌러 최소공배수와 최대공약수를 찾고, 분수 비트에서는 분수의 크기만큼 버튼을 길게 눌러 크기 느끼기, 조각 세기, 1 채우기, 크기가 같은 분수를 익힌다. 십이지 동물 친구들이 섬 무대에서 북을 치는 밝은 3D 게임으로, 작은 별·생일 축하·캉캉 등 익숙한 곡 30개와 버튼 2~4개, 속도 5단계를 고를 수 있다. 배수 비트, 분수 비트.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="fx" aria-hidden="true"><i id="vg"></i><i id="fl"></i><i id="rb"></i><div id="slam"><small></small><b></b></div></div>
+
+<div id="boot"><div id="bring"></div><b>친구들이 모이는 중</b><div id="bbar"><i></i></div></div>
+
+<main id="splash" class="layer">
+  <div id="rays" aria-hidden="true"></div>
+  <div id="logo"><small>SmartVibe</small><h1><span>십</span><span>이</span><span>지</span><em><span>비</span><span>트</span></em></h1><p>두드리면 보이는 수학</p></div>
+  <section id="promo">
+    <div id="slides" tabindex="0" aria-label="게임 소개">
+      <article style="--a:#ff4f78;--b:#ff8a4a"><div><h2>배수·약수 비트</h2><p>최소공배수를 찾으면<br>깜짝 선물이 팡!</p></div><div class="art mul"><i>3</i><i>4</i><b>12</b></div></article>
+      <article style="--a:#1787f0;--b:#16c0c0"><div><h2>분수 비트</h2><p>크기만큼 꾹 누르며<br>분수를 배워요</p></div><div class="art fra"><i data-f="2"></i><i data-f="4"></i><i data-f="4"></i></div></article>
+      <article style="--a:#7a45e8;--b:#d04fd0"><div><h2>익숙한 곡 30개</h2><p>생일 축하, 징글벨부터<br>운명 교향곡까지</p></div><div class="art fac" id="fc1"></div></article>
+      <article style="--a:#0f9f6e;--b:#7fc52f"><div><h2>열두 친구 밴드</h2><p>마음에 드는 친구와<br>함께 연주해요</p></div><div class="art fac" id="fc2"></div></article>
+    </div>
+    <div id="dots"></div>
+    <button class="go big" id="enter">게임 시작</button>
+  </section>
+</main>
+
+<main id="lobby" class="layer" hidden>
+  <div class="top"><button class="ic" id="lback" aria-label="첫 화면"><svg viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></svg></button><div id="me"><button id="mef" aria-label="내 친구 바꾸기"></button><div><b id="men"></b><div id="mebar"><i></i></div></div></div><div id="mes"></div></div>
+  <section id="deck"><button id="cont"></button><div id="tiles"></div><div id="rec"></div></section>
+</main>
+
+<main id="title" class="layer" hidden>
+  <div class="top"><button class="ic" id="back" aria-label="로비"><svg viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></svg></button><div id="modes"></div><button class="ic" id="syncBtn" aria-label="박자 맞춤"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button></div>
+  <div id="disp"><b id="sn"></b><span id="sb"></span></div>
+  <div id="chips"></div>
+  <section class="songs" aria-label="노래 고르기"><div id="cov"></div><button class="ar" id="cprev" aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button><button class="ar" id="cnext" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button><div id="tabs"></div></section>
+  <section class="ctl"><div class="g">
+    <div class="lev"><div id="les" hidden></div><div id="keys"></div><div id="sets"></div></div>
+    <div class="opt"><div class="spd"><button data-sp="-1" aria-label="느리게">−</button><output class="spn"></output><button data-sp="1" aria-label="빠르게">+</button></div><button class="hint" id="ord"></button><button class="hint" id="hint"></button></div>
+    <div class="run"><button class="sub" id="demo">시범</button><button class="go" id="start">연주 시작</button></div></div>
+  </section>
+</main>
+
+<section id="play" class="layer" hidden>
+  <div id="hud"><div id="who" hidden></div><div id="sbox"><b id="score">0</b></div><div id="prog"><i></i><span id="mk"></span><img id="runr" alt=""></div><button class="ic" id="pause" aria-label="잠깐 멈추기"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div>
+  <div id="fev"><i></i><span>피버</span></div>
+  <div id="combo" hidden><b></b><span>콤보</span></div>
+  <div id="adv"></div><div id="gift"></div>
+  <div id="nx" hidden></div>
+  <div id="say"><b></b><span></span></div>
+  <div id="pads"></div>
+</section>
+
+<section id="vs" class="layer" hidden><div id="zones"></div><div id="vbar"><i></i></div><button class="ic" id="vpause" aria-label="잠깐 멈추기"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></section>
+
+<section id="duel" class="layer over" hidden><div class="sheet"><h2>친구와 대결</h2><div class="seg" id="dn"><button data-i="2">2명</button><button data-i="3">3명</button><button data-i="4">4명</button></div><div id="dp"></div><p id="dhelp"></p><div class="seg" id="dw"><button data-i="1">화면 나누기</button><button data-i="0">번갈아 하기</button></div><div class="btns"><button class="sub" id="dx">닫기</button><button class="go" id="dgo">노래 고르기</button></div></div></section>
+<section id="turn" class="layer over" hidden><div class="sheet sm"><div id="tface"></div><h2 id="tn"></h2><p id="tm"></p><div id="tb"></div><button class="go" id="tgo">준비됐어요</button></div></section>
+<section id="vres" class="layer over" hidden><div class="sheet"><h2 id="vt"></h2><div id="pod"></div><div id="vq"></div><div class="btns"><button class="sub" id="vhome">로비</button><button class="sub" id="vsong">곡 바꾸기</button><button class="go" id="vagain">다시 대결</button></div></div></section>
+
+<section id="res" class="layer over" hidden><div class="sheet">
+  <div class="rh"><img id="rface" alt=""><div><h2 id="rt"></h2><div id="stars"></div></div><b id="pct"></b></div>
+  <p id="stat"></p><div id="grid"></div><div id="leg"></div>
+  <div id="q"><p id="qt"></p><div id="opts"></div><p id="fb2" hidden></p></div>
+  <div class="btns"><button class="sub" id="home">곡 고르기</button><button class="sub" id="again">다시</button><button class="go" id="next"></button></div>
+</div></section>
+<section id="pau" class="layer over" hidden><div class="sheet sm"><h2 id="pt">잠깐 멈춤</h2><div class="col" id="pbtn"><button class="go" id="resume">이어서 하기</button><div class="spd"><button data-sp="-1" aria-label="느리게">−</button><output class="spn"></output><button data-sp="1" aria-label="빠르게">+</button></div><button class="sub" id="re2">이 속도로 처음부터</button><button class="sub" id="quit">곡 고르기</button></div></div></section>
+<section id="syn" class="layer over" hidden><div class="sheet sm"><h2>박자 맞춤</h2><p>제때 눌러도 ‘늦어요’가 나오면 +, ‘빨라요’가 나오면 −를 누르세요. 블루투스 이어폰을 쓸 때 필요해요.</p><div class="spd"><button id="sm" aria-label="당기기">−</button><output id="syncv"></output><button id="sp" aria-label="미루기">+</button></div><div class="col"><button class="go" id="sok">완료</button></div></div></section>
+
+<div id="oops" hidden><b>잠깐 문제가 생겼어요</b><span></span><button class="go" onclick="location.reload()">다시 열기</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="chars.js"></script>
+<script src="songs.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

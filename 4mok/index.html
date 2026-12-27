@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>넷이요! 수학 4목</title>
+<meta name="claude:search" content="넷이요! 수학 4목. 위에서 알을 떨어뜨려 네 개를 잇는 3D 4목 게임으로, 커넥트 포와 비슷하다. 나눗셈의 나머지나 분수의 덧셈과 뺄셈 결과가 알을 떨어뜨릴 줄을 정한다. 한밤의 사탕 공장에서 저절로 켜진 기계를 층마다 멈추며 범인을 찾는 이야기 모드, 한 기기 2인 대결, 로봇 대결, 꾸미기가 있다. 분홍 사탕 자판기 모양 판과 젤리, 도넛, 솜사탕 기계 캐릭터가 나온다.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="four.css">
+</head>
+<body>
+<canvas id="gl" aria-label="3D 4목 판"></canvas>
+<section id="load" class="scr"><h1 class="logo"><b data-t="넷이요!">넷이요!</b><b class="l2" data-t="수학 4목">수학 4목</b></h1><div class="bar"><i></i></div><p id="loadT">공장 불을 켜는 중…</p></section>
+<section id="title" class="scr" hidden><h1 class="logo"><b data-t="넷이요!">넷이요!</b><b class="l2" data-t="수학 4목">수학 4목</b><em>한밤의 사탕 공장</em></h1><button id="touch">화면을 눌러 시작</button><p class="mk">SmartVibe</p></section>
+<section id="lobby" class="scr" hidden>
+ <header><div class="tag" id="lbName"></div><div class="tag" id="lbStar"></div><button class="ic" data-go="set" aria-label="설정"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></button></header>
+ <nav><button class="btn big red" data-go="map"><b>조사</b><small>공장 사건 풀기</small></button><button class="btn big blue" data-go="duel"><b>대결</b><small>친구나 로봇과</small></button><button class="btn teal" data-go="how"><b>놀이 방법</b></button><button class="btn yel" data-go="dress" style="grid-column:auto"><b>꾸미기</b></button></nav>
+</section>
+<section id="map" class="scr sheet" hidden>
+ <header><button class="ic" data-go="lobby" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2>사탕 공장</h2><button class="tag" id="replay">이야기 처음부터</button></header>
+ <div id="roof"><b>야간 가동 중</b></div>
+ <div id="stages"></div>
+ <div class="note"><h3>증거 수첩</h3><div id="clues"></div><p id="clueT"></p></div>
+</section>
+<section id="dress" class="scr" hidden>
+ <header><button class="ic" id="drBack" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2 id="drT">꾸미기</h2></header>
+ <div class="tray"><div class="tabs" id="who" hidden></div><div class="tabs" id="tabs"></div><div class="grid" id="opts"></div>
+ <div id="duelbar" hidden><label>상대<select id="foeS"><option value="0">친구</option><option value="1">로봇 쉬움</option><option value="3">로봇 보통</option><option value="5">로봇 어려움</option></select></label><label>무대<select id="arenaS"></select></label><label class="w">배울 내용<select id="ruleS"></select></label><button class="btn red" id="duelGo">대결 시작</button></div></div>
+</section>
+<section id="story" class="scr" hidden><button class="tag" id="skip">건너뛰기</button><div class="dlg"><b id="who2"></b><p id="line" aria-live="polite"></p><i></i></div></section>
+<section id="hud" hidden>
+ <div class="pl" id="pl0"><div class="win" data-f="0"></div><b class="nm"></b><div class="pips"></div><span class="say"></span></div>
+ <div class="pl r" id="pl1"><div class="win" data-f="1"></div><b class="nm"></b><div class="pips"></div><span class="say"></span></div>
+ <div id="mid"><button class="ic" id="pause" aria-label="잠시 멈춤"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+ <div id="ctl"><p id="hint" aria-live="polite"></p>
+  <div id="pad"><div id="exp"></div><div id="hand"></div><button id="fire"><i></i><b>쏙!</b></button></div>
+  <div id="util"><button id="swap"></button><button id="pow4"></button></div>
+ </div>
+</section>
+<div id="pops"></div><div id="banner"><div><b></b><small></small></div></div>
+<div id="vs" hidden><div class="half a"><div class="win" data-f="0"></div><b></b></div><div class="half b"><div class="win" data-f="1"></div><b></b></div><i>VS</i></div>
+<div id="cut" hidden><div class="win" data-f="1"></div><p><b></b><small></small></p></div>
+<div id="lift" hidden><i></i><i></i><b></b></div>
+<div id="vig"></div><div id="flash"></div>
+<div id="modal" hidden><div id="box" role="dialog" aria-modal="true"></div></div>
+<script src="three.min.js"></script><script src="audio.js"></script><script src="models.js"></script><script src="sweets.js"></script><script src="world.js"></script>
+<script src="board.js"></script><script src="rules.js"></script><script src="story.js"></script><script src="game.js"></script>
+</body>
+</html>
