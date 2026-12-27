@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".45" stop-color="#ffcb2b"/><stop offset="1" stop-color="#f28a0a"/></linearGradient></defs></svg>
 <canvas id="gl" aria-label="3D 알까기 판"></canvas>
 
 <section id="load" class="scr"><img class="lg" src="logo.svg" alt="각도대장 알까기"><div class="bar"><i></i></div><p id="loadT">돌을 닦는 중…</p></section>
@@ -31,7 +32,7 @@
 
 <section id="lobby" class="scr" hidden>
  <header><div class="tag" id="lbName"></div><div class="tag" id="lbStar"></div><button class="ic" data-go="set" aria-label="설정"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></button></header>
- <nav><button class="btn big red" data-go="map"><b>모험</b><small>여섯 대장 깨기</small></button><button class="btn big blue" data-go="duel"><b>2인 대결</b><small>한 기기로 번갈아</small></button><button class="btn yel" data-go="dress"><b>캐릭터 꾸미기</b></button></nav>
+ <nav><button class="btn big red" data-go="map"><img id="ib0" alt=""><b>모험</b><small>여섯 대장 깨기</small></button><button class="btn big blue" data-go="duel"><img id="ib1" alt=""><img id="ib2" alt=""><b>2인 대결</b><small>한 기기로 번갈아</small></button><button class="btn yel" data-go="dress"><b>캐릭터 꾸미기</b></button></nav>
 </section>
 
 <section id="map" class="scr sheet" hidden>
