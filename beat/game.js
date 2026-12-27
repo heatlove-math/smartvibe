@@ -469,7 +469,7 @@ let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(s
 
 /* 얼굴 사진: 한 명씩 틈틈이 찍는다 */
 function thumbs(){const q=[...Z.map(z=>z.id)].sort((a,b)=>S.cast.includes(b)-S.cast.includes(a)),shot=Figs.shots(RAW);const one=()=>{const k=q.shift();if(!k){bootDone();return}
-  try{TH[k]=shot(k,LC[Z.findIndex(z=>z.id===k)%4]);$$(`img[data-z=${k}]`).forEach(i=>i.src=TH[k])}catch(e){}bootTick(k);setTimeout(one,30)};one()}
+  try{const lc=LC[Z.findIndex(z=>z.id===k)%4];if(!booted)FC[k]=shot(k,lc,true);TH[k]=shot(k,lc);$$(`img[data-z=${k}]`).forEach(i=>i.src=TH[k])}catch(e){}bootTick(k);setTimeout(one,30)};one()}
 
 
 /* 문제가 생기면 멈춰 있지 말고 알려 준다 */
@@ -478,8 +478,8 @@ $('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();trouble('화�
 let errN=0;
 
 /* ---------- 문 열기: 친구 열둘이 하나씩 모이면 시작 ---------- */
-let booted=0,bN=0;$('bring').innerHTML=Z.map((z,i)=>`<i style="--r:${i*30}deg;--c:${LC[i%4]}" data-b="${z.id}"></i>`).join('');
-function bootTick(k){const e=document.querySelector(`[data-b=${k}]`);if(booted)return;if(e&&TH[k])e.innerHTML=`<img src="${TH[k]}" alt="">`;$('bbar').firstChild.style.transform=`scaleX(${++bN/12})`}
+const FC={};let booted=0,bN=0;$('bring').innerHTML=Z.map((z,i)=>`<i style="--r:${i*30}deg;--c:${LC[i%4]}" data-b="${z.id}"></i>`).join('');
+function bootTick(k){const e=document.querySelector(`[data-b=${k}]`);if(booted)return;if(e&&FC[k])e.innerHTML=`<img src="${FC[k]}" alt="">`;$('bbar').firstChild.style.transform=`scaleX(${++bN/12})`}
 function bootDone(){if(booted)return;booted=1;setTimeout(()=>{$('boot').classList.add('open');introLogo();setTimeout(()=>$('boot').remove(),900)},260)}
 window.setTimeout(bootDone,9000);
 function introLogo(){hero.forEach((p,i)=>{p.jump=calm?9:0;p.joy=1.5});firework(5);if(calm)return;const L=$$('#logo h1 span'),sp=$('splash');sp.classList.remove('in');void sp.offsetWidth;sp.classList.add('in');
