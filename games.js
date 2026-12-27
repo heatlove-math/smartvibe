@@ -9,6 +9,16 @@
    date : 올린 날. 14일 동안 '새 게임' 표시가 붙고, 최근 날짜가 앞에 옵니다. */
 const GAMES = [
   {
+    id: 'mudo', name: '십이지 무도대회', img: 'mudo', big: true, tint: '#5c1f45', date: '2026-12-27',
+    url: 'https://heatlove-math.github.io/smartvibe/mudo/',
+    post: '',
+    line: '분수를 더하고 빼며 기를 모아 장풍으로 겨루는 무도회예요.',
+    story: '제1막은 분수 무도회예요. 여섯 경기장에서 열여덟 상대와 겨루다 보면, 숫자를 지우려는 먹구름단이 무도회에 난입해요.',
+    grades: [4, 5], area: '수와 연산', learn: ['분수의 덧셈과 뺄셈', '크기가 같은 분수', '통분'],
+    people: '1~2명',
+    how: ['십이지 무도가를 고르고 옷과 머리, 장식을 꾸며요.', '공격을 고르고 분수 문제를 풀어 상대의 체력을 깎아요.', '기력을 모아 장풍을 쏴요. 남은 체력에 딱 맞추면 완벽 장외예요.']
+  },
+  {
     id: 'four', name: '넷이요! 수학 4목', img: 'four', big: true, tint: '#3b1d86', date: '2026-12-26',
     url: 'https://heatlove-math.github.io/smartvibe/4mok/',
     post: '',
