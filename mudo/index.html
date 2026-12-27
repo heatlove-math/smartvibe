@@ -36,7 +36,7 @@ button:focus-visible{outline:4px solid #4db5ff;outline-offset:2px}
 #tech.on{animation:te 1.25s both}
 @keyframes te{0%{opacity:0;clip-path:inset(0 100% 0 0)}16%{opacity:1;clip-path:inset(0)}82%{opacity:1;clip-path:inset(0)}100%{opacity:0;clip-path:inset(0 0 0 100%)}}
 /* 위쪽 상황판 */
-#hud{position:absolute;left:0;right:0;top:0;padding:calc(8px + var(--st)) 10px 0;pointer-events:none;color:#fff}
+#hud.tk{opacity:0;visibility:hidden}#hud{position:absolute;left:0;right:0;top:0;transition:opacity .25s;padding:calc(8px + var(--st)) 10px 0;pointer-events:none;color:#fff}
 #hud .row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:start;max-width:1160px;margin:auto}
 .who{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px;align-items:start}.who.f{grid-template-columns:minmax(0,1fr) 52px}.who.f>img{order:2}
 .who>img{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 50% 30%,#ffe9a8,#ff9b3f);box-shadow:0 0 0 2px #fff}.who.f>img{background:radial-gradient(circle at 50% 30%,#d9c4ff,#7a4fc0);transform:scaleX(-1)}
