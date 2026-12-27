@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데굴데굴 전개도</title>
+<meta name="claude:search" content="초등 5·6학년 입체도형 전개도를 배우는 3D 퍼즐 게임. 12지신 캐릭터가 상자를 굴려 바닥에 전개도를 찍고, 접어서 정육면체, 직육면체, 각기둥, 각뿔, 원기둥, 원뿔을 완성한다. 길을 따라가는 섬 지도에서 판을 깨면 펼쳐진 건물이 접혀 올라간다. 마주 보는 면, 만나는 점, 만나는 선분, 빠진 면 붙이기, 대장전, 연구소, 도감, 꾸미기가 있는 종이접기풍 게임.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="3D 놀이판"></canvas>
+<div id="fx"></div>
+
+<section id="home" hidden>
+  <header><button id="hMe"><img alt=""><span><b></b><small></small></span></button><button class="ico" data-snd aria-label="소리 켜고 끄기"></button></header>
+  <div id="ttlbox"><h1 id="logo" aria-label="데굴데굴 전개도"></h1><p>상자를 굴려 전개도를 찍고, 접어서 입체도형을 완성해요</p></div>
+  <ol id="cap"><li><b>1</b>굴려서 찍기</li><li><b>2</b>접기</li><li><b>3</b><span id="capN">정육면체</span> 완성</li></ol>
+  <nav>
+    <button id="hGo" class="btn big"><span>모험 시작</span><small></small></button>
+    <div class="tiles"><button id="hLab"><i></i>연구소</button><button id="hDex"><i></i>도감</button><button id="hDress"><i></i>꾸미기</button></div>
+    <p>만든이 SmartVibe</p>
+  </nav>
+</section>
+
+<section id="map" hidden>
+  <header><button class="ico" data-home aria-label="첫 화면으로"></button><div id="mT"><h2></h2><p></p><i><b></b></i></div><div id="mR"><span class="star" id="mStar"></span><button id="adm"></button></div></header>
+  <div id="nodes"></div>
+  <button class="arr" id="mPrev" aria-label="앞 섬"></button><button class="arr" id="mNext" aria-label="다음 섬"></button>
+  <footer><div id="mGo"><span class="num"></span><div><b></b><p></p></div><button class="btn"><span>시작</span></button></div>
+    <div id="mTabs" role="tablist"></div></footer>
+</section>
+
+<section id="hud" hidden>
+  <div id="top">
+    <div class="bar"><button class="ico" id="gBack" aria-label="지도로 돌아가기"></button><div id="dots" aria-label="문제 진행"></div><div id="coin" aria-label="코인"><svg viewBox="0 0 24 24" class="co"><circle cx="12" cy="12" r="10"/><path d="m12 6 1.800 3.900 4.200.5-3.100 2.900.8 4.200-3.700-2.100-3.700 2.100.8-4.200L6 10.400l4.200-.5z"/></svg><b>0</b></div><div id="hearts" aria-label="남은 하트"></div></div>
+    <div id="msg" role="status"><img alt=""><div><b id="tt"></b><p></p></div></div>
+    <div class="sub"><button id="iPot" hidden aria-label="하트 물약 쓰기"><i style="background:#ff4d6b"></i>물약 <b></b></button><button id="iShd" hidden aria-label="종이 방패 쓰기"><i style="background:#3d8bff"></i>방패 <b></b></button><div id="boss" hidden><img alt=""><i><b></b></i></div><div id="chips"></div></div>
+  </div>
+  <div id="bot"><div id="tools"><button id="tHint" class="tool"></button><button id="tUndo" class="tool"></button><button id="tView" class="tool"></button><button id="tHow" class="tool"></button></div><div id="pad"></div><div id="ask"></div></div>
+</section>
+
+<div id="joy" hidden aria-label="이동 조이스틱"><i></i></div><button id="jump" hidden>점프</button>
+
+<section id="foldbar" hidden>
+  <div class="verd"><img id="vF" alt=""><h2 id="vT"></h2><span id="vS"></span></div>
+  <p id="why"></p>
+  <label for="fold"><span>펼치기</span><input type="range" id="fold" min="0" max="100" value="100"><span>접기</span></label>
+  <div class="vw"></div>
+  <div class="row"><button class="btn white" id="fPlay"><span>다시 접기</span></button><button class="btn" id="fNext"><span>다음</span></button></div>
+</section>
+
+<section id="res" class="veil" hidden><div class="rays"></div><div class="card"><img id="rF" alt=""><h2 id="rT"></h2><div id="rStars"></div><p id="rP"></p><div id="rStat"></div><div id="rGift"></div>
+  <div class="row"><button class="btn white" id="rAgain"><span>다시</span></button><button class="btn" id="rNext"><span>다음 판</span></button></div></div></section>
+
+<section id="how" class="veil" hidden><div class="card"><small id="wS"></small><h2 id="wT"></h2><ol id="wL"></ol><button class="btn" id="wGo"><span>시작</span></button></div></section>
+
+<section id="lab" hidden>
+  <header><button class="ico" data-home aria-label="첫 화면으로"></button><h2>전개도 연구소</h2></header>
+  <div class="panel"><div id="lSolids"></div><div class="vw"></div>
+    <label for="lFold"><span>펼치기</span><input type="range" id="lFold" min="0" max="100" value="0"><span>접기</span></label>
+    <div class="row" id="lBtns"><button class="btn s blue" id="lNew"><span>다른 전개도</span></button><button class="btn s white" id="lOpp"><span>마주 보는 면</span></button><button class="btn s white" id="lPt"><span>만나는 점</span></button></div>
+    <p id="lInfo"></p></div>
+</section>
+
+<section id="dex" class="page" hidden>
+  <header><button class="ico" data-home aria-label="첫 화면으로"></button><h2>전개도 도감</h2><span id="dN" class="star"></span></header>
+  <div id="dTabs"></div><p id="dP"></p><div id="dGrid"></div><button class="btn" id="dGo"><span>굴려서 새 전개도 찾기</span></button>
+</section>
+
+<section id="dress" hidden>
+  <header><button class="ico" data-home aria-label="첫 화면으로"></button><h2>꾸미기</h2><span class="star" id="sStar"></span></header>
+  <div class="panel"><div id="sTabs"><button data-t="a">친구</button><button data-t="h">모자</button><button data-t="c">망토</button><button data-t="i">상점</button></div><p id="sSay" role="status"></p><div id="sGrid"></div></div>
+</section>
+
+<div id="load"><div><b>종이 섬을 펼치는 중</b><i><b></b></i></div></div>
+<script src="three.min.js"></script>
+<script src="solid.js"></script>
+<script src="char.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
