@@ -89,7 +89,7 @@ const GAMES = [
   {
     id: 'g3', name: '십이지 도깨비', img: 'g3', big: true, series: true, tint: '#5b1a4e', date: '2026-12-23',
     url: 'https://heatlove-math.github.io/12ji/3/',
-    post: '',
+    post: 'https://smartvibe-edu.blogspot.com/2026/12/3-1.html',
     line: '도깨비 장터와 용궁을 돌며 3학년 수학을 뚝딱 풀어요.',
     story: '어둑시니가 등불을 끄고 엽전과 떡, 달 조각까지 흩어 놓았어요. 도깨비 친구들과 밤 장터에서 용궁까지 다니며 하나씩 되찾아요.',
     grades: [3], area: '전 단원', learn: ['지금은 1학기 6단원'],
