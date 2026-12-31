@@ -137,3 +137,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;heigh
 #lab.dg label{display:none}
 
 #hud:has(~ #foldbar:not([hidden])) :is(.sub>button,#chips){display:none}
+
+/* 전개도를 크게: 위아래 칸을 낮춘다 */
+#hud:has(#boss:not([hidden])) #dots{display:none}.bar #boss{max-width:none;gap:5px}.bar #boss img{width:46px;height:46px;margin:-4px 0}.bar #boss>i{height:18px;border-radius:9px;background:#ffffffa0;box-shadow:inset 0 0 0 3px #2b265433}.bar #boss>i b{border-radius:9px;background:linear-gradient(#a578f0,#7040c4)}.bar #boss.low>i b{background:linear-gradient(#ff7a5c,#e0203c)}.bar #boss.ouch{animation:hpq .45s}@keyframes hpq{20%{transform:translate(-7px,3px)}40%{transform:translate(7px,-3px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,0)}}
+#msg{padding:6px 14px 6px 7px;border-bottom-width:5px;gap:10px}#msg img{width:50px;height:50px;border-radius:14px}#msg p{font-size:16.500px;line-height:1.3}#msg b{font-size:13px}#top{gap:7px}
+.tool{width:auto;min-width:46px;height:44px;border-radius:15px;display:flex;align-items:center;gap:4px;padding:0 10px 3px 7px;white-space:nowrap}.tool svg{width:21px;height:21px;margin:0}#tools{gap:6px;flex-wrap:wrap}#tools #iPot,#tools #iShd{display:flex;align-items:center;gap:4px;height:44px;padding:0 9px 3px 7px;border-radius:15px;background:var(--paper);box-shadow:inset 0 -4px 0 #e5dccb,0 6px 14px #1b174033;font-size:13px;white-space:nowrap}#tools #iPot i,#tools #iShd i{width:18px;height:18px;border-radius:7px}#tools [hidden]{display:none!important}#tools #iShd.on{background:#cfe2ff}
+#bot{gap:8px;padding-bottom:10px}#ask{gap:8px}#ask .btn{min-height:58px;font-size:23px;border-radius:17px}#ask .pic{font-size:17px;padding:3px 8px 7px}#ask .pic img{width:48px;height:44px}
+@media(max-width:480px){#hud:has(#pad:not([hidden])) #tools{display:grid;grid-template-columns:auto auto;align-content:end;justify-items:start}#pad{grid-template:repeat(3,52px)/repeat(3,54px)}#hud:has(#pad:not([hidden])) .tool{height:44px;width:auto}}
+@media(max-width:400px){.tool{padding:0 8px 3px 5px;gap:2px;font-size:12.500px}#tools{gap:5px}}
+@media(min-aspect-ratio:11/10){#ask{max-width:none;flex-wrap:nowrap}#ask .btn{flex:1}#ask:has(label){flex-wrap:wrap}}
+/* 대왕전 */
+.talk{position:absolute;max-width:min(230px,58vw);transform:translate(-50%,-100%);background:#fffdf8;color:var(--ink);font:400 20px/1.15 var(--disp);padding:10px 15px 11px;border-radius:18px;box-shadow:0 6px 18px #1b174055;text-align:center;animation:tkin .22s cubic-bezier(.3,1.7,.5,1)}.talk::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-9px;border:10px solid transparent;border-top-color:#fffdf8;border-bottom:0}@keyframes tkin{from{transform:translate(-50%,-70%) scale(.5);opacity:0}}
+.talk.mad{background:#ffe1da;color:#b0142c}.talk.mad::after{border-top-color:#ffe1da}
+.flash{position:absolute;inset:0;background:radial-gradient(#ff3a1000 35%,#ff2a00a0);animation:fl .7s forwards}@keyframes fl{to{opacity:0}}
+.dmg{position:absolute;font:400 68px/1 var(--disp);color:#fff;-webkit-text-stroke:12px #d8213c;paint-order:stroke fill;transform:translate(-50%,-50%);animation:dm 1s forwards}@keyframes dm{0%{transform:translate(-50%,-50%) scale(2.200);opacity:0}15%{transform:translate(-50%,-50%) scale(1);opacity:1}25%{transform:translate(-50%,-50%) scale(1.200) rotate(-5deg)}70%{opacity:1}100%{transform:translate(-50%,-170%);opacity:0}}
+#hud.cine :is(#bot,#msg){visibility:hidden}
+#hud:has(#bot) .sub{justify-content:flex-start}.sub #iPot,.sub #iShd{margin:0}
+@media(min-aspect-ratio:11/10){#hud:has(#boss:not([hidden])) #msg{align-self:flex-start;max-width:min(66%,640px)}}
+@media(min-aspect-ratio:11/10) and (max-height:519px){#hud:has(#ask:empty) #tools{flex-direction:column;align-items:flex-start;width:max-content;gap:5px;flex-wrap:nowrap}#hud:has(#ask:empty) #tools>*{height:40px!important}}
+@media(min-aspect-ratio:11/10) and (max-height:519px){#hud:has(#pad:not([hidden])) #tools{display:grid;grid-template-columns:auto auto;justify-items:start}#pad{grid-template:repeat(3,50px)/repeat(3,52px)!important;gap:4px}#pad>*{width:52px!important;height:50px!important;min-height:0}}
