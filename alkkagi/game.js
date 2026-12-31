@@ -217,9 +217,9 @@ function ui(){if(!G)return;const me=G.phase==='aim',q=G.p[G.turn];$('#ctl').clas
  $('#cards').innerHTML=q.ai?'':q.cards.map((k,i)=>{const d=CARDS[k];return`<button data-c="${i}" style="--k:${d.k}" aria-pressed="${G.arm===i}" ${me?'':'disabled'}>${icon(k)}<span>${d.n}</span><small>${k==='again'?`+${q.last}° > 180°`:d.c}</small></button>`}).join('');
  G.p.forEach((r,i)=>{const b=$('#pl'+i);b.classList.toggle('on',i===G.turn&&!G.over);b.querySelector('.nm').textContent=r.n;b.querySelector('.pips').innerHTML=G.s.filter(s=>s.p===i).sort((a,b)=>(b.boss|0)-(a.boss|0)).map(s=>s.boss?HEART.repeat(Math.max(0,s.hp)).replace(/<svg/g,'<i class="h"><svg').replace(/<\/svg>/g,'</svg></i>'):`<i class="${s.on?'':'x'}" style="--c:${COL[r.look.c]}"></i>`).join('')});
  const ug=$('#ult');ug.hidden=!G.st||!bossUp(G);if(G.st){const n=G.gauge??1;ug.classList.toggle('hot',n===2);ug.innerHTML=[0,1,2].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')+`<span>${n===2?'필살기 준비!':'필살기'}</span>`}const v=$('#ev');v.hidden=!G.ev;if(G.ev)v.textContent=G.ev.left>99?G.ev.n:`${G.ev.n} ${G.ev.left}번`;W.slip.visible=!!hasEv('slip');W.walls.visible=!!hasEv('wall');
- if(me){const d=G.arm>=0?CARDS[q.cards[G.arm]]:null;$('#ctl').classList.toggle('read',!G.ok);$('#fire b').textContent=G.ok?'발사':'확인';hint(G.msg?G.msg:!G.sel?'쏠 돌을 눌러요':!G.tg?'맞힐 곳을 눌러요':d?`${d.n}: ${d.c} ${d.e}`:['화살표를 점선에 맞추고 확인!','빨간 점선은 몇 도? 읽고 확인!','빨간 점선을 어림하고 확인!'][sv.level])}}
+ if(me){const d=G.arm>=0?CARDS[q.cards[G.arm]]:null;$('#ctl').classList.toggle('read',!G.ok);$('#fire b').textContent=G.ok?'발사':'확인';hint(G.msg?G.msg:!G.sel?'쏠 돌을 눌러요':!G.tg?'맞힐 곳을 눌러요':d?`${d.n}: ${d.c} ${d.e}`:['상대는 몇 도에? 화살표를 맞추고 확인!','상대가 있는 각도는? 읽고 확인!','상대가 있는 각도는? 어림하고 확인!'][sv.level])}}
 const degUI=()=>{$('#deg').innerHTML=`${G.deg}°<small style="color:${G.deg<90?'#ffcf3f':G.deg===90?'#fff':'#8edcff'}">${type(G.deg)}</small>`;drawDial();};
-const setDeg=d=>{if(G&&G.phase==='aim'){d=clamp(Math.round(d),1,179);if(d===G.deg)return;sfx.tick(d/180);G.deg=d;degUI();if(G.ok){const r=Math.round(measure(G.turn,G.sel,G.tg).deg);G.msg=d===r?`${d}° ${type(d)}, 빨간 점선 그대로!`:`${d}° ${type(d)}으로 쏘기 (빨간 점선은 ${r}°)`;hint(G.msg)}}};
+const setDeg=d=>{if(G&&G.phase==='aim'){d=clamp(Math.round(d),1,179);if(d===G.deg)return;sfx.tick(d/180);G.deg=d;degUI();if(G.ok){const r=Math.round(measure(G.turn,G.sel,G.tg).deg);G.msg=G.free?`${d}° ${type(d)}으로 쏘기`:d===r?`${d}° ${type(d)}, 빨간 점선 그대로!`:`${d}° ${type(d)}으로 쏘기 (빨간 점선은 ${r}°)`;hint(G.msg)}}};
 $('#ang').onclick=e=>{const b=e.target.closest('button');if(b)setDeg(G.deg+ +b.dataset.d)};
 // 각도 다이얼: 손가락으로 돌려서 각도를 정합니다
 const CX=130,CY=122,DP=(r,a)=>pt(CX,CY,r,a);let dialI='';
@@ -244,7 +244,7 @@ $('#cards').onclick=e=>{const b=e.target.closest('button');if(b&&G.phase==='aim'
 const TOL=[3,2,10];const unread=()=>{G.ok=G.sharp=false;G.tries=0;G.lastTry=undefined;G.msg=''};
 function check(){const real=Math.round(measure(G.turn,G.sel,G.tg).deg),d=G.deg,e=Math.abs(d-real),q=G.p[G.turn],lv=sv.level;
  // 다이얼을 돌리지 않고 확인만 누르면 답으로 치지 않습니다
- if(e>TOL[lv]&&d===(G.lastTry??90)){G.msg=G.tries?'다시 읽고 다이얼을 돌려 봐요':'먼저 각도를 읽고 다이얼을 돌려요';sfx.back();ui();return}G.lastTry=d;
+ if(e>TOL[lv]&&d===(G.lastTry??G.start)){G.msg=G.tries?'다시 읽고 다이얼을 돌려 봐요':'먼저 각도를 읽고 다이얼을 돌려요';sfx.back();ui();return}G.lastTry=d;
  G.tries=(G.tries||0)+1;if(G.tries===1){q.err.push(e);G.sharp=lv>0&&e<=(lv===2?5:1)}
  if(e<=TOL[lv]){G.ok=true;G.msg=lv===2?`어림 ${d}°, 실제 ${real}°! 그대로 쏘거나 각도를 바꿔요`:`맞아요, ${d}°! 그대로 쏘거나 각도를 바꿔요`;sfx.ok();emo(G.turn,'laugh',1.2);pop(G.sel.x,G.sel.y,G.tries===1?'한 번에 정답!':'정답!','#ffcf3f',34);W.puff(X(G.sel.x),.5,X(G.sel.y),16,['#ffcf3f','#fff'],{v:4});ui();camAim();return}
  const lo=Math.floor(real/10)*10;G.msg=lv<2&&Math.abs(180-d-real)<=3&&Math.abs(d-real)>10?`반대로 읽었어요. 초록 밑변의 0°부터 세어요`:G.tries===1?(d<real?'더 큰 각이에요. ':'더 작은 각이에요. ')+(lv===2?'직각과 견주어 봐요':'노란 호를 따라 눈금을 세어 봐요'):G.tries===2?(real%10?`${lo}°와 ${lo+10}° 사이예요`:`${real-5}°와 ${real+5}° 사이예요`):real%10&&lv<2?`${lo}°에서 작은 눈금 ${real-lo}칸 더! 답은 ${real}°`:`답은 ${real}°예요. 다이얼을 맞춰 봐요`;
@@ -259,16 +259,29 @@ gl.onpointerdown=e=>{pd={x:e.clientX,y:e.clientY,mv:false,yaw:W.orbit.yaw,pitch:
 gl.onpointermove=e=>{if(!pd)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y;if(!pd.mv&&Math.hypot(dx,dy)<9)return;pd.mv=true;if(G&&W.cam.p>1.3&&W.orbit.pitch===0){if(G.phase==='aim'&&G.sel&&G.tg&&(sv.level===0||G.ok)){const b=W.toBoard(e.clientX,e.clientY);if(b){const q={x:b.x*60+300,y:b.z*60+300};if(Math.hypot(q.x-G.sel.x,q.y-G.sel.y)>25){const m=measure(G.turn,G.sel,q),t=measure(G.turn,G.sel,G.tg);setDeg(m.f===t.f?m.deg:m.deg<90?179:1)}}}return}W.orbit.yaw=pd.yaw-dx*.006;W.orbit.pitch=clamp(pd.pitch+dy*.004,G?-.6:-.1,.5)};
 gl.onpointerup=e=>{const d=pd;pd=null;if(d&&!d.mv&&G)tap(e.clientX,e.clientY)};gl.onpointercancel=()=>pd=null;
 function tap(x,y){const b=W.toBoard(x,y),q=b?{x:b.x*60+300,y:b.z*60+300}:null;if(tapFn){if(q)tapFn(q);return}if(G.phase!=='aim')return;
+ // 읽기 전에는 돌도 목표도 바꿀 수 없습니다
+ if(!G.ok&&G.sel&&G.tg){pop(G.sel.x,G.sel.y,'먼저 이 각도를 읽어요','#ffcf3f',25);sfx.back();return}
  const near=(a,h=.45)=>a.map(s=>{const p=W.toScreen(X(s.x),h,X(s.y)),e=W.toScreen(X(s.x)+(s.r||26)/60,h,X(s.y));return[s,Math.hypot(p.x-x,p.y-y),Math.max(24,Math.hypot(e.x-p.x,e.y-p.y)*1.45)]}).filter(v=>v[1]<v[2]).sort((a,b)=>a[1]-b[1])[0]?.[0];
- const own=near(left(G.turn));if(own){if(own.ice){pop(own.x,own.y,'얼어 있어요','#aee9ff',26);sfx.no();return}G.sel=own;unread();if(!G.tg)autoPick();sfx.tap();mood(own,'laugh',.7);ui();camAim();return}
- if(!G.sel){sfx.back();return}const o=near(left(1-G.turn))||near(G.items);if(!o&&G.ok)return;if(!o&&(!q||q.x<-30||q.x>630||q.y<-30||q.y>630))return;G.tg=o?{x:o.x,y:o.y}:{x:clamp(q.x,0,600),y:clamp(q.y,0,600)};unread();sfx.tap();ui();camAim()}
+ const own=near(left(G.turn));if(own){if(own.ice){pop(own.x,own.y,'얼어 있어요','#aee9ff',26);sfx.no();return}G.sel=own;G.free=true;G.msg=`${G.deg}° ${type(G.deg)}으로 쏘기`;sfx.tap();mood(own,'laugh',.7);ui();camAim();return}
+ if(!G.sel){sfx.back();return}const o=near(left(1-G.turn))||near(G.items);if(!o&&G.ok)return;if(!o&&(!q||q.x<-30||q.x>630||q.y<-30||q.y>630))return;G.tg=o?{x:o.x,y:o.y}:{x:clamp(q.x,0,600),y:clamp(q.y,0,600)};G.free=true;G.msg='화살표를 돌려 겨눠 봐요';sfx.tap();ui();camAim()}
 
 /* ---------- 차례 ---------- */
 async function startTurn(){const g=G,q=g.p[g.turn];g.phase='wait';g.sel=g.tg=null;g.top=null;g.arm=-1;g.deg=90;g.ok=g.sharp=false;g.tries=0;g.lastTry=undefined;g.msg='';g.fxs={};W.orbit.yaw=W.orbit.pitch=0;ui();play3d({speed:3});if(left(g.turn).every(s=>s.ice))left(g.turn).forEach(s=>s.ice=0);
  await banner(g.st?(g.turn?`${q.n} 차례`:'내 차례'):`${q.n} 차례`,q.ink?'각도기에 먹물이 묻었어요!':'',g.st?650:850,COL[q.look.c]);if(G!==g)return;emo(g.turn,q.ink?'ink':'aim',1.4);emo(1-g.turn,'worry',1.2,false);
- if(q.ai)return aiTurn(g);g.phase='aim';autoPick();ui();camAim()}
+ if(q.ai)return aiTurn(g);await assign(g);if(G!==g)return;g.phase='aim';ui();camAim()}
 // 가장 가까운 상대를 미리 겨눠 각도기를 바로 보여 줍니다
-function autoPick(){let b=null;for(const s of G.sel?[G.sel]:left(G.turn).filter(s=>!s.ice))for(const o of left(1-G.turn)){const d=Math.hypot(s.x-o.x,s.y-o.y);if(!b||d<b[0])b=[d,s,o]}if(b){G.sel=b[1];G.tg={x:b[2].x,y:b[2].y};unread()}}
+// 읽을 각도는 게임이 정합니다: 예각·직각·둔각을 섞은 묶음에서 하나씩 꺼내고, 상대 돌이 있는 방향으로 냅니다
+async function assign(g){const p=g.turn,q=g.p[p],C=[];for(const s of left(p).filter(s=>!s.ice))for(const o of left(1-p)){const m=measure(p,s,o),d=Math.round(m.deg);if(d>=5&&d<=175)C.push({s,o,d,f:m.f,t:type(d)})}
+ const set=c=>{g.sel=c.s;g.tg={x:c.o.x,y:c.o.y};unread();g.free=false;g.start=g.deg=pick([15,30,45,60,120,135,150,165].filter(x=>Math.abs(x-c.d)>=25));q.last2=[c.d,...(q.last2||[])].slice(0,4)};q.bag=q.bag||[];if(!q.bag.length){do q.bag=shuffle(['예각','직각','둔각']);while(q.bag[0]===q.lastT)}
+ // 되도록 앞쪽 상대, 최근에 나오지 않은 각, 딱 떨어지지 않는 각을 먼저 고릅니다
+ const best=L=>shuffle(L).map(c=>[c,(c.f?6:0)+((q.last2||[]).some(x=>Math.abs(x-c.d)<4)?4:0)+(c.t!=='직각'&&Math.abs(c.d-90)<8?3:0)+(c.t!=='직각'&&c.d%10===0?1:0)]).sort((x,y)=>x[1]-y[1])[0]?.[0];
+ for(const t of[...q.bag]){let c=best(C.filter(c=>c.t===t));
+  if(!c&&t==='직각'){ // 거의 정면인 상대가 있으면 내 돌을 살짝 옆으로 옮겨 정확히 90°로 맞춥니다
+   const n=C.filter(c=>{const x=c.o.x;return Math.abs(x-c.s.x)<=48&&x>36&&x<564&&Math.abs(c.o.y-c.s.y)>70&&g.s.every(k=>k===c.s||!k.on||Math.hypot(k.x-x,k.y-c.s.y)>k.r+c.s.r+4)}).sort((x,y)=>(x.f-y.f)||Math.abs(x.o.x-x.s.x)-Math.abs(y.o.x-y.s.x))[0];
+   if(n){await hop(n.s,n.o.x,n.s.y,.5,.3);if(G!==g)return;const m=measure(p,n.s,n.o);c={...n,d:90,f:m.f,t}}}
+  if(c){q.bag.splice(q.bag.indexOf(t),1);q.lastT=t;set(c);return}}
+ // 돌이 거의 남지 않아 고를 수 없으면 가능한 것 가운데 하나
+ const c=best(C);if(c){q.lastT=c.t;set(c);return}const s0=left(p).find(s=>!s.ice),o=left(1-p)[0];if(s0&&o)set({s:s0,o,d:Math.round(measure(p,s0,o).deg)})}
 async function fire(){const g=G,p=g.turn,q=g.p[p],s=g.sel,m=measure(p,s,g.tg),real=Math.round(m.deg),err=Math.abs(real-g.deg);g.phase='move';g.got=[];g.touched=false;let v=V0[g.pw-1],k=q.cards[g.arm],msg='',good=false;
  const bonus=!q.ai&&g.sharp;if(hasEv('acute')&&g.deg<90||hasEv('obtuse')&&g.deg>90)v*=1.3;g.again=false;
  if(k){const d=CARDS[k];if(d.ok(g.deg,q)){q.cards.splice(g.arm,1);good=true;msg=d.n;if(k==='rocket')v*=1.5;if(k==='giant'){s.r=46;s.m=3}if(k==='bolt')g.fxs.bolt=1;if(k==='ice')g.fxs.ice=1;if(k==='wall')q.shieldNew=1;if(k==='again')g.again=true}else msg='카드 불발'}

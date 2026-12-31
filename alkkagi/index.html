@@ -77,5 +77,11 @@
 <script src="story.js"></script>
 <script src="quiz.js"></script>
 <script src="game.js"></script>
+<script>
+// 게임이 시작되지 못하면 이유를 알려 줍니다
+if(!window.__alk){let gl=null;try{const c=document.createElement('canvas');gl=c.getContext('webgl2')||c.getContext('webgl')}catch(e){}
+ document.querySelector('#load .bar').hidden=true;const t=document.getElementById('loadT');t.className='nogl';
+ t.innerHTML=gl?'<b>게임을 불러오지 못했어요</b>인터넷 연결을 확인하고 새로고침해 주세요.':'<b>이 기기에서는 3D 화면을 볼 수 없어요</b>휴대폰이나 태블릿, 또는 크롬·엣지 같은 다른 브라우저로 열어 주세요.<small>선생님께: 브라우저 설정에서 「그래픽(하드웨어) 가속」을 켜면 될 수도 있어요.</small>'}
+</script>
 </body>
 </html>
