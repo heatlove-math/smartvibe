@@ -235,10 +235,10 @@ const AR = (() => {
   function load(k) {
     if (curK === k) return; if (cur) { scene.remove(cur); cur.userData.tk.forEach(f => ticks.delete(f)); cur.traverse(m => { if (m.isMesh || m.isPoints) { m.geometry.dispose(); m.material.map?.dispose?.(); m.material.dispose?.(); } }); }
     curK = k; dome.material.color.set(0xffffff); const D = DEF[k], g = cur = new T.Group(); g.userData.tk = []; sky(D.sky); scene.fog = new T.Fog(...D.fog); hemi.color.set(D.hemi[0]); hemi.groundColor.set(D.hemi[1]); hemi.intensity = D.hemi[2]; sun.color.set(D.sun[0]); sun.intensity = D.sun[1]; sun.position.set(...D.sun[2]); if (D.sea) g.add(seaMesh(D.sea));
-    const N = 1536, ft = canvasTex(N, N, (x, w) => FLOOR[D.kk](x, w, w / 2, w / 2 * .995)), top = new T.Mesh(new T.CircleGeometry(R, 80), toon(0xffffff, { map: ft, ...(D.em ? { emissiveMap: ft, emissive: 0xffffff, emissiveIntensity: D.em * .55 } : {}) })); top.rotation.x = -PI / 2; top.receiveShadow = true; g.add(top);
+    const N = 1536, ft = canvasTex(N, N, (x, w) => FLOOR[D.kk](x, w, w / 2, w / 2 * .995)), top = new T.Mesh(new T.CircleGeometry(R, 80), toon(0xffffff, { map: ft, ...(D.em ? { emissiveMap: ft, emissive: 0xffffff, emissiveIntensity: D.em * .55 } : {}) })); top.rotation.x = -PI / 2; top.receiveShadow = true; g.userData.top = top; g.add(top);
     const b = new Build(), seats = []; D.build(b, g, seats); MORE[D.kk](b, g); b.into(g, M_(), null, false); crowd(g, seats); g.userData.tk.forEach(f => ticks.add(f)); scene.add(g);
   }
   // 악당이 나타나면 하늘과 빛이 어두워진다
   function dim(k) { const D = DEF[curK]; if (!D) return; const l = 1 - k; dome.material.color.setRGB(.35 + .65 * l, .22 + .78 * l, .5 + .5 * l); hemi.intensity = D.hemi[2] * (.62 + .38 * l); sun.intensity = D.sun[1] * (.6 + .4 * l); scene.fog.color.set(D.fog[0]).lerp(new T.Color(0x2a1440), k * .7); }
-  return { orb, giftDragon, dim, load, DEF, R, get key() { return curK; } };
+  return { orb, giftDragon, dragon: dragonRig, alone(c) { if (!cur) return; const t = cur.userData.top; cur.children.forEach(o => { if (o !== t) o.visible = !c; }); dome.visible = !c; if (c) { t.material.color.set(0x5a5478).lerp(new T.Color(c), .22); t.material.emissiveIntensity *= .35; hemi.intensity = .95; sun.intensity = 1.5; hemi.color.set(0xffffff); } else { t.material.color.set(0xffffff); const D = DEF[curK]; if (D.em) t.material.emissiveIntensity = D.em * .55; hemi.color.set(D.hemi[0]); hemi.intensity = D.hemi[2]; sun.intensity = D.sun[1]; } }, dim, load, DEF, R, get key() { return curK; } };
 })();

@@ -172,13 +172,13 @@ const W = (() => {
   }
   function resize() { const b = cv.parentElement.getBoundingClientRect(); if (!b.width || !b.height) return; vw = b.width; vh = b.height; cam.aspect = vw / vh; cam.fov = portrait() ? 50 : 40; cam.updateProjectionMatrix(); setQuality(quality); W.onresize?.(); }
   addEventListener('resize', resize);
-  let last = 0, slowN = 0, frames = 0, auto = true;
-  function loop(now) { requestAnimationFrame(loop); if (document.hidden) { last = now; return; } const d = (now - last) / 1000; last = now; const dt = min(.05, max(0, d)); step(dt); draw(); if (auto && !paused && d < .5) { frames++; if (d > .036) slowN++; if (frames >= 100) { if (slowN > 60 && quality > 0) setQuality(quality - 1); frames = slowN = 0; } } }
+  let ff = 1, last = 0, slowN = 0, frames = 0, auto = true;
+  function loop(now) { requestAnimationFrame(loop); if (document.hidden) { last = now; return; } const d = (now - last) / 1000; last = now; const dt = min(.05, max(0, d)); if (ff > 1 && !paused) for (let i = 1; i < ff; i++) step(dt); step(dt); draw(); if (auto && !paused && d < .5) { frames++; if (d > .036) slowN++; if (frames >= 100) { if (slowN > 60 && quality > 0) setQuality(quality - 1); frames = slowN = 0; } } }
 
 
   // 작은 그림(메뉴 단추, 얼굴, 상점): 화면 밖에서 한 장씩 그린다
   const tS = new T.Scene(), tC = new T.PerspectiveCamera(28, 1, .1, 30); { tS.add(new T.HemisphereLight(0xffffff, 0xb09ac0, 1.7)); const l = new T.DirectionalLight(0xffffff, 1.9); l.position.set(-2, 4, 5); tS.add(l); }
-  const TN = 232, tRT = new T.WebGLRenderTarget(TN, TN, { samples: 4 }), tB = new Uint8Array(TN * TN * 4), tL = Uint8ClampedArray.from({ length: 256 }, (_, i) => { const v = i / 255; return 255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055); }), tCv = document.createElement('canvas'); tCv.width = tCv.height = TN;
+  const TN = window.__TN || 232, tRT = new T.WebGLRenderTarget(TN, TN, { samples: 4 }), tB = new Uint8Array(TN * TN * 4), tL = Uint8ClampedArray.from({ length: 256 }, (_, i) => { const v = i / 255; return 255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055); }), tCv = document.createElement('canvas'); tCv.width = tCv.height = TN;
   function snap(obj, cp, cl) { tS.add(obj); tC.position.set(...cp); tC.lookAt(...cl); const a = ren.getClearAlpha(), sh = ren.shadowMap.enabled; ren.shadowMap.autoUpdate = false; ren.setClearAlpha(0); ren.setRenderTarget(tRT);
     // 귀나 뿔이 위쪽, 옆쪽 가장자리에 닿으면 아래는 그대로 두고 조금씩 물러나 다시 찍는다
     for (let q = 0; ; q++) { ren.setRenderTarget(null); ren.setRenderTarget(tRT); ren.clear(); ren.render(tS, tC); ren.readRenderTargetPixels(tRT, 0, 0, TN, TN, tB); let cut = 0; for (let i = 0; i < TN; i++) { for (let e = 0; e < 3; e++) if (tB[((TN - 1 - e) * TN + i) * 4 + 3] > 40) cut++; if (i > TN * .5) for (let e = 0; e < 2; e++) { if (tB[(i * TN + e) * 4 + 3] > 40) cut++; if (tB[(i * TN + TN - 1 - e) * 4 + 3] > 40) cut++; } } if (cut < 3 || q > 9) break; const l = V(...cl), d = tC.position.clone().sub(l.setY(tC.userData.y ?? cl[1])), g = d.length() * .08 * Math.tan(tC.fov * Math.PI / 360); tC.userData.y = l.y + g; tC.position.copy(l).add(d.multiplyScalar(1.08)); tC.position.y += g; tC.lookAt(l.x, l.y + g, l.z); }
@@ -186,5 +186,5 @@ const W = (() => {
   const free3 = o => o.traverse(m => { if (m.userData.own) m.geometry.dispose(); });
 
   return { T, V, G, U, scene, ren, hemi, sun, toon, rim, outline, OL, Build, lock, lathe, cap, canvasTex, pickA, auraG, auraV, auraF, C, SHOT, shot, Beam, tween, wait, slow, ease, burst, gather, ring, dust, rubble, bolt, confetti, puff, star, arc, cam, fracTag, strike, addFx, snap, free3, ticks, fighters,
-    resize, step, draw, setQuality, rnd, portrait, start: () => { resize(); last = performance.now(); requestAnimationFrame(loop); }, cheer: v => cheerTo = v, free: v => { free = v; }, clear() { [...beams].forEach(b => b.end()); jobs.clear(); ts = 1; }, pause: v => paused = v, onresize: null, get quality() { return quality; }, auto: v => auto = v, size: () => [vw, vh] };
+    resize, step, draw, ff: v => { ff = v; }, cut() { C.p.copy(C.tp); C.l.copy(C.tl); }, setQuality, rnd, portrait, start: () => { resize(); last = performance.now(); requestAnimationFrame(loop); }, cheer: v => cheerTo = v, free: v => { free = v; }, clear() { ff = 1; [...beams].forEach(b => b.end()); jobs.clear(); ts = 1; }, pause: v => paused = v, onresize: null, get quality() { return quality; }, auto: v => auto = v, size: () => [vw, vh] };
 })();
