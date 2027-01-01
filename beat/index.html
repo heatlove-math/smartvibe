@@ -54,6 +54,7 @@
   <div id="nx" hidden></div>
   <div id="say"><b></b><span></span></div>
   <div id="pads"></div>
+  <aside id="side"><div id="sd1"></div><small>점수</small><b id="sdS">0</b><div class="sdf"><i></i><span>피버</span></div><div id="sdC"></div><p id="sdG"></p></aside>
 </section>
 
 <section id="vs" class="layer" hidden><div id="zones"></div><div id="vbar"><i></i></div><button class="ic" id="vpause" aria-label="잠깐 멈추기"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></section>
@@ -62,14 +63,15 @@
 <section id="turn" class="layer over" hidden><div class="sheet sm"><div id="tface"></div><h2 id="tn"></h2><p id="tm"></p><div id="tb"></div><button class="go" id="tgo">준비됐어요</button></div></section>
 <section id="vres" class="layer over" hidden><div class="sheet"><h2 id="vt"></h2><div id="pod"></div><div id="vq"></div><div class="btns"><button class="sub" id="vhome">로비</button><button class="sub" id="vsong">곡 바꾸기</button><button class="go" id="vagain">다시 대결</button></div></div></section>
 
-<section id="res" class="layer over" hidden><div class="sheet">
-  <div class="rh"><img id="rface" alt=""><div><h2 id="rt"></h2><div id="stars"></div></div><b id="pct"></b></div>
-  <p id="stat"></p><div id="grid"></div><div id="leg"></div>
+<section id="res" class="layer over" hidden><div class="sheet wide2">
+  <div class="c1"><div class="rh"><b id="grade"></b><div><h2 id="rt"></h2><div id="stars"></div><div id="rs"></div></div><img id="rface" alt=""></div>
+  <div id="cnt"></div><p id="stat"></p><b id="pct" hidden></b></div>
+  <div class="c3"><div id="rank"></div><div id="grid"></div><div id="leg"></div></div>
   <div id="q"><p id="qt"></p><div id="opts"></div><p id="fb2" hidden></p></div>
   <div class="btns"><button class="sub" id="home">곡 고르기</button><button class="sub" id="again">다시</button><button class="go" id="next"></button></div>
 </div></section>
 <section id="pau" class="layer over" hidden><div class="sheet sm"><h2 id="pt">잠깐 멈춤</h2><div class="col" id="pbtn"><button class="go" id="resume">이어서 하기</button><div class="spd"><button data-sp="-1" aria-label="느리게">−</button><output class="spn"></output><button data-sp="1" aria-label="빠르게">+</button></div><button class="sub" id="re2">이 속도로 처음부터</button><button class="sub" id="quit">곡 고르기</button></div></div></section>
-<section id="syn" class="layer over" hidden><div class="sheet sm"><h2>박자 맞춤</h2><p>제때 눌러도 ‘늦어요’가 나오면 +, ‘빨라요’가 나오면 −를 누르세요. 블루투스 이어폰을 쓸 때 필요해요.</p><div class="spd"><button id="sm" aria-label="당기기">−</button><output id="syncv"></output><button id="sp" aria-label="미루기">+</button></div><div class="col"><button class="go" id="sok">완료</button></div></div></section>
+<section id="syn" class="layer over" hidden><div class="sheet sm"><h2>설정</h2><div class="seg" id="neo"><button data-i="1">네온 콘서트</button><button data-i="0">노래에 맞는 무대</button></div><div class="seg" id="lit"><button data-i="0">화려한 화면</button><button data-i="1">가벼운 화면</button></div><h3>박자 맞춤</h3><p>제때 눌러도 ‘늦어요’가 나오면 +, ‘빨라요’가 나오면 −를 누르세요. 블루투스 이어폰을 쓸 때 필요해요.</p><div class="spd"><button id="sm" aria-label="당기기">−</button><output id="syncv"></output><button id="sp" aria-label="미루기">+</button></div><div class="col"><button class="go" id="sok">완료</button></div></div></section>
 
 <div id="oops" hidden><b>잠깐 문제가 생겼어요</b><span></span><button class="go" onclick="location.reload()">다시 열기</button></div>
 

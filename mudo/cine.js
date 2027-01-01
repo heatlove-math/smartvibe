@@ -46,6 +46,19 @@ const CINE = D => {
   // 만화의 한 칸처럼 흑백으로 멈추는 순간
   const ink = async (d = .1) => { if (!calm) $('#gl').classList.add('imp'); await A(W.slow(.02, d)); $('#gl').classList.remove('imp'); };
 
+  // 맞는 순간: 화면이 앞으로 쏠리고, 아주 잠깐 멈췄다가, 기운이 갈라져 나간다
+  let hitAt = 0; const smack = (p, c, big) => {
+    const now = performance.now(), solo = !el.classList.contains('on'); if (solo && W.portrait()) { const dx = p.x - C.tl.x; C.tl.x += dx * .75; C.tp.x += dx * .75; C.l.x += dx * .55; C.p.x += dx * .55; } C.p.lerp(C.l, big ? .2 : .09); streaks(p, c, big ? 20 : 9, big ? 5.5 : 3); shell(p, col(c, .55), big ? 1.5 : .85, big ? .4 : .26); light(p.clone().add(V(0, .4, 1.4)), c, big ? .22 : .18);
+    if (big) { W.ring(p, c, 3.2, .4, [0, 0, 0]); W.ring(V(p.x, .1, p.z), c, 3.6, .5); if (p.y < 2.6) { crack(p.x, p.z, c, 1.9, .9); rocks(V(p.x, 0, p.z), 9, 5); smoke(V(p.x, .2, p.z), 0xe9dccb, 7, .7, 4); } }
+    if (solo && now - hitAt > 110) { hitAt = now; big ? A(W.slow(.02, .12)).then(() => A(W.slow(.3, .2))) : A(W.slow(.04, .055)); }
+  };
+  /* ---------- 각성: 세 번 터져 오르는 기운 ---------- */
+  async function wake(me, sd, on) {
+    const x = me.root.position.x, h = me.scl, c = me.kiC.getHex(), dk = new T.Color(c).multiplyScalar(.6).getHex(); bars(true); skip(true); dark(.6); me.pose('gather', 14).face('fight'); me.auraTo = .3; sfx('evil'); cut(at(x, 1.1 * h, 0, 3, sd * .9, -.5), V(x, 1.35 * h, 0)); go(at(x, 1.1 * h, 0, 2.5, sd * .7, -.3), V(x, 1.5 * h, 0), 1.6); await tw(.5, () => { W.gather(me, c, 3); if (random() < .4) rise(x, 1); });
+    dark(0); domeOn(dk, c, 'up', 1.6); away(true, dk); domeTo(1, .01); me.pose('power', 16).face('shout');
+    for (let i = 0; i < 3; i++) { const k = (i + 1) / 3; sfx('awake'); sfx(i === 2 ? 'big' : 'land'); me.auraTo = .4 + k * .6; flash(.22 + k * .2, hex(c)); cut(at(x, 1.3 * h, 0, [2.6, 3.4, 5][i], sd * [.5, -.7, .15][i], [.5, -.7, -.75][i]), V(x, [1.55, 1.3, 1.5][i] * h, 0)); shell(chest(me), c, 2 + i * 1.7, .6); W.ring(V(x, .1, 0), c, 4 + i * 3, .7); crack(x, 0, c, 1.5 + i * .9, 1.5); rocks(V(x, 0, -1.2), 4 + i * 2, 5 + i * 2, undefined, .7); light(V(x, 2, 1.6), c, .6 + k * .5); shk(.12 + i * .12); if (i === 2) { on(); pillar(x, 0, c, .85, 1.1); W.burst(chest(me), c, 36, 13, .28); streaks(chest(me), c, 20, 6); smoke(V(x, .1, -.6), 0xe9dccb, 5, .6, 7); W.cheer(.6); await ink(.1); A(W.slow(.35, .35)); } await tw(i === 2 ? .95 : .3, () => { W.gather(me, c, 2); if (random() < .5) rise(x, 1); if (random() < .45) W.bolt(chest(me).add(V(rnd(-1, 1), rnd(-1.1, 1.1), rnd(-.3, .5))), random() < .5 ? c : 0xffffff); shk(.03); }); }
+    me.face('fight'); cut(at(x, 1.6 * h, 0, 2.2, sd * 1.0, .05), V(x, 1.6 * h, 0)); go(at(x, 1.6 * h, 0, 1.9, sd * .9, .05), V(x, 1.62 * h, 0), 2); lines(true); await wait(.5); lines(false); bars(false); skip(false); away(false); du.k.value = 0; dome.visible = false; flash(.4); D.battle(); W.cut(); W.cheer(.1);
+  }
   /* ---------- 카메라 ---------- */
   const cut = (p, l) => W.shot(p, l, 0), go = (p, l, r = 4) => W.shot(p, l, r), at = (x, y, z, r, a, h) => V(x + sin(a) * r * P(), y + h, z + cos(a) * r * P());
   const orbit = (c, r, h, a0, a1, d, f, e = E.io) => tw(d, k => { const q = e(k), R = Array.isArray(r) ? r[0] + (r[1] - r[0]) * q : r, H = Array.isArray(h) ? h[0] + (h[1] - h[0]) * q : h, o = typeof c === 'function' ? c() : c; cut(at(o.x, o.y, o.z, R, a0 + (a1 - a0) * q, H), o); f?.(k); });
@@ -77,10 +90,10 @@ const CINE = D => {
   }
   /* ---------- 결정타와 여운 ---------- */
   async function finish(me, foe, z, sd, rate, hit, o = {}) {
-    const hi = rate > .5, s = .5 + rate * .62, c = o.c ?? z.c, p = V(foe.root.position.x, max(.9, chest(foe).y), foe.root.position.z), y0 = foe.root.position.y; foe.rate = 12; reel(foe); if (!o.quiet) sfx('hit'); W.star(p, 3 + rate * 1.5); if (hi) await ink(.13);
+    const hi = rate > .5, s = .5 + rate * .62, c = o.c ?? z.c, p = V(foe.root.position.x, max(.9, chest(foe).y), foe.root.position.z), y0 = foe.root.position.y; foe.rate = 12; reel(foe); if (!o.quiet) sfx('hit'); W.star(p, 3 + rate * 1.5); if (hi) { cut(V(p.x + sd * .5, p.y + .15, 3.1 * P()), p); streaks(p, c, 26, 6); shell(p, c, 1.2, .3); await ink(.2); }
     const X = foe.root.position.x; cut(V(X - sd * 1.2 * P(), 1.1, 7.4 * P()), V(X - sd * .3, 1.7, 0)); go(V(X - sd * 1.8 * P(), 2.2, 10.2 * P()), V(X - sd * .7, 2, 0), 2.4);
-    sfx('big'); sfx('boom'); flash(.4, hex(new T.Color(c).lerp(new T.Color(0xffffff), .45))); blast(p, c, s, o); if (hi) pillar(p.x, 0, c, .9 * s, 1); W.cheer(.6); const ko = hit(); A(W.slow(.35, hi ? .5 : .15)); foe.pose('fly', 18).face('hurt');
-    await tw(.75, k => { foe.root.position.y = y0 * (1 - k) + sin(k * PI) * (.7 + rate * 1.5); foe.root.position.x = X + sd * k * .9 * s; foe.spin.rotation.x = -k * PI * 2 * (hi ? 1 : 0); shk(.1 * (1 - k)); }); foe.spin.rotation.set(0, 0, 0); foe.root.position.y = 0; foe.pose('sit', 26); sfx('land'); W.dust(foe.root.position, 12); smoke(V(foe.root.position.x, .1, 0), 0xe9dccb, 7, .7, 3); shk(.12);
+    sfx('big'); sfx('boom'); flash(.4, hex(new T.Color(c).lerp(new T.Color(0xffffff), .45))); blast(p, c, s, o); if (hi) pillar(p.x, 0, c, .9 * s, 1); W.cheer(.6); if (hi) A(wait(.16)).then(() => { shell(p, 0xffffff, 4.2 * s, .7); W.ring(V(p.x, .16, p.z), c, 12 * s, 1); W.ring(p, 0xffffff, 7 * s, .6, [.5, .3, 0]); streaks(p, c, 20, 8); rise(p.x, 6); sfx('boom'); shk(.5); }); const ko = hit(); A(W.slow(.35, hi ? .5 : .15)); foe.pose('fly', 18).face('hurt');
+    await tw(.75, k => { foe.root.position.y = y0 * (1 - k) + sin(k * PI) * (.7 + rate * 1.5); foe.root.position.x = X + sd * k * .9 * s; foe.spin.rotation.x = -k * PI * 2 * (hi ? 1 : 0); shk(.1 * (1 - k)); }); foe.spin.rotation.set(0, 0, 0); foe.root.position.y = 0; foe.pose('sit', 26); sfx('land'); if (hi) { sfx('headb'); crack(foe.root.position.x, 0, c, 2.2, 1.6); rocks(foe.root.position, 10, 6, o.rock); W.ring(V(foe.root.position.x, .1, 0), 0xffffff, 5, .6); shk(.3); } W.dust(foe.root.position, 12); smoke(V(foe.root.position.x, .1, 0), 0xe9dccb, 7, .7, 3); shk(.12);
     // 연기 앞에 선 뒷모습
     if (hi) { const x = me.root.position.x, h = me.scl; me.pose(o.end || 'model', 9).face('fight'); me.auraTo = .7; cut(V(x + sd * 2.5 * P(), .7, 2.3 * P()), V(x + sd * .1, 1.35 * h, 0)); go(V(x + sd * 3 * P(), .8, 2.9 * P()), V(x + sd * .2, 1.4 * h, 0), 1.3); for (let i = 0; i < 16; i++) W.puff(V(x + rnd(-2, 2), rnd(0, 2.6), rnd(-1.6, .8)), V(0, rnd(.3, 1), 0), c, .16, rnd(.8, 1.4), { d: .99 }); await wait(.75); }
     return ko;
@@ -222,5 +235,5 @@ const CINE = D => {
   // 허공을 가르는 큰 칼빛
   function blade(p, c, tilt, s) { for (const [k, q, w] of [[1, c, .22], [.95, 0xffffff, .08]]) { const g = new T.RingGeometry(1 - w, 1, 60, 1, -1.25, 2.5), a = g.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i), r = Math.hypot(x, y), t = Math.atan2(y, x) / 1.25, m = r < .99 ? 1 - w * max(0, 1 - t * t) : 1; a.setXY(i, x / r * m, y / r * m); } const m = new T.Mesh(g, add(col(q, 1.4))); m.position.copy(p).add(V(-cos(tilt) * s * .72, -sin(tilt) * s * .72, .45)); m.rotation.set(0, 0, tilt); addFx(m, .42, (o, e) => { o.scale.setScalar(s * k * (1.12 - e * .12)); o.material.opacity = min(1, e * 1.8); }); } streaks(p, c, 8, 4); W.star(p, 1.8); }
   const END = { area: { c: 0xff7a2a, smoke: 0xd9a58a }, vol: { smoke: 0xdff4ff, rock: 0xaee8ff }, avg: { smoke: 0xcdeeff, rock: 0x7fd0ff }, big: { smoke: 0xb8a0e8 }, clock: {}, dec: {}, ratio: {}, pattern: { air: 1 }, angle: {} };
-  return { away, open, charge, F, finish: (me, foe, z, sd, rate, hit, id) => finish(me, foe, z, sd, rate, hit, END[id]), close, reset, DOME, domeOn, domeTo, blast, shell, seal, dropT, crack, rise, rocks, smoke, bars, skip, title, orbit, cut, go, ink, light, pillar, helix, drop, P };
+  return { away, smack, wake, streaks, open, charge, F, finish: (me, foe, z, sd, rate, hit, id) => finish(me, foe, z, sd, rate, hit, END[id]), close, reset, DOME, domeOn, domeTo, blast, shell, seal, dropT, crack, rise, rocks, smoke, bars, skip, title, orbit, cut, go, ink, light, pillar, helix, drop, P };
 };
