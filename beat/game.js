@@ -150,7 +150,7 @@ function buildRoad(){
 }
 /* 십이지 연주자 */
 let band=[],bandKey='';
-function badge(n,c){if(CX)return tex(128,128,x=>{x.fillStyle='#fff';x.beginPath();x.arc(64,64,60,0,7);x.fill();x.fillStyle='#14163c';x.textAlign='center';x.textBaseline='middle';font(x,66);x.fillText(CX.i+1+'P',64,69)});return tex(128,128,x=>{x.fillStyle='#fff';x.beginPath();x.arc(64,64,60,0,7);x.fill();x.fillStyle='#14163c';x.textAlign='center';x.textBaseline='middle';if(!S.mode||val(n)===1){font(x,88);x.fillText(S.mode?1:n,64,69)}else{font(x,50);x.fillText(nd(n)[0],64,38);x.fillRect(40,60,48,6);x.fillText(nd(n)[1],64,94)}})}
+function badge(n,c){if(CX)return tex(128,128,x=>{x.fillStyle='#fff';x.beginPath();x.arc(64,64,60,0,7);x.fill();x.fillStyle='#14163c';x.textAlign='center';x.textBaseline='middle';font(x,66);x.fillText(CX.i+1+'P',64,69)});return tex(128,128,x=>{x.fillStyle='#fff';x.beginPath();x.arc(64,64,60,0,7);x.fill();x.fillStyle='#14163c';x.textAlign='center';x.textBaseline='middle';if(!S.mode||val(n)===1){font(x,88);x.fillText(S.mode?1:n,64,69)}else{font(x,46);x.fillText(nd(n)[0],64,39);x.fillRect(38,60,52,7);x.fillText(nd(n)[1],64,90)}})}
 const cache={};
 function makePlayer(kind,li){const k=kind+li;if(cache[k])return cache[k];const g=new T.Group(),f=Figs.make(kind,LC[li]),ch=f.g,u=ch.userData;g.add(ch);
   const d=new T.Group();d.position.set(0,0,1.02);g.add(d);d.add(Figs.drum(LC[li]));
