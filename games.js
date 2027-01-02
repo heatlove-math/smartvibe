@@ -45,7 +45,7 @@ const GAMES = [
   {
     id: 'yut', name: '모 나와라! 도형 윷놀이', img: 'yut', big: true, tint: '#1747a6', date: '2026-12-27',
     url: 'https://heatlove-math.github.io/smartvibe/yut/',
-    post: '',
+    post: 'https://smartvibe-edu.blogspot.com/2027/04/5.html',
     line: '도형 모양 윷판을 돌며 땅의 넓이와 둘레를 재어 집을 지어요.',
     story: '계단 장터에서 용궁까지 다섯 마을을 돌아 마지막 윷 잔치에 도전해요. 마을마다 윷판 모양이 다르고, 도구와 깜짝 이벤트도 달라요.',
     grades: [5], area: '도형과 측정', learn: ['다각형의 둘레', '다각형의 넓이'], find: '평행사변형 삼각형 마름모 사다리꼴 직사각형 보드게임',
