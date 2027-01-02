@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>십이지 거리의 밤</title>
-<meta name="claude:search" content="정장을 입은 펠트 인형 십이지 주민이 사는 네온 밤거리에서 벌어지는 초등 수학 추리 게임. 고양이 탐정이 되어 주민의 증언을 계산으로 확인하고, 참말과 거짓말을 뒤집어 범인을 좁힌 뒤 증거를 내밀어 재판한다. 혼자 하는 사건 12개와, 각자 기기로 모여 보고하고 토론하고 투표하는 모둠 수사가 있다. 마피아 게임, 라이어 게임, 논리 퍼즐과 비슷하다.">
+<meta name="claude:search" content="정장을 입은 펠트 인형 십이지 주민이 사는 네온 밤거리에서 벌어지는 초등 수학 추리 게임. 고양이 탐정이 되어 주민의 증언을 계산으로 확인하고, 참말과 거짓말을 뒤집어 범인을 좁힌 뒤 증거를 내밀어 재판한다. 3~6학년 단원으로 된 혼자 하는 사건 15개와, 각자 기기로 모여 보고하고 토론하고 투표하는 모둠 수사가 있다. 마피아 게임, 라이어 게임, 논리 퍼즐과 비슷하다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=IBM+Plex+Sans+KR:wght@500;700&display=swap">
 <style>
 :root{color-scheme:dark;--night:#0c1230;--ink:#2a1a14;--paper:#eadcbd;--line:#b79a6b;--gold:#f2bd66;--red:#a92a24;--red2:#6f1613;--blue:#234a93;--moon:#fff1cf;--serif:"Song Myung","Nanum Myeongjo",Batang,serif}
@@ -49,6 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .pad{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.pad button{min-height:47px;border-radius:4px;background:#fff8e6;border:1px solid #b79a6b;box-shadow:0 3px 0 #b79a6b;font:400 24px/1 var(--serif);color:var(--ink)}.pad button:active{transform:translateY(3px);box-shadow:none}.pad .t{font-size:17px;background:#dcc79d}
 .hint{background:#fff9ea99;border:1px dashed #a98556;padding:8px 14px;margin:9px 0;text-align:center}.msg{text-align:center;font-weight:700;color:#8e211c;min-height:1.4em}
 .fbar{display:grid;border:2px solid #4a3020;height:26px;flex:1;background:#fff8e6}.fbar b+b{border-left:1.5px solid #4a302077}.fbar b.on{background:#d56a50}.fbar.c2 b.on{background:#5b83c9}.rb{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:19px}.rb>span{width:34px;flex:none;text-align:center}.pairs{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:8px 0}.pairs span{background:#fff8e6;border:1px solid #b79a6b;padding:3px 10px}.pct>div{height:26px;border:2px solid #4a3020;background:#fff8e6}.pct i{display:block;height:100%;background:#5b83c9}.pct p{display:flex;justify-content:space-between;margin:3px 0;font-size:15px}.pct .m{font-weight:700;font-size:17px;color:#1d4c9e}.eq{font:400 24px/1.5 var(--serif);text-align:center}.steps p{border-bottom:1px dashed #b79a6b;padding:4px 8px;font-size:18px}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:10px 0;font-size:17px}.jump span{background:#fff8e6;border:1px solid #b79a6b;padding:4px 10px}.jump .ar{background:none;border:0;border-bottom:3px solid #a92a24;color:#8e211c;font-weight:700;padding:0 8px;position:relative}.two2,.sheet .two{position:static;display:flex;align-items:center;justify-content:center;gap:16px}.clk{width:104px;height:104px}
 /* 추리판 */
 .cards{display:grid;gap:9px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.ev{padding:10px 13px;text-align:left;font-size:16px;position:relative;display:block;width:100%}.ev small{display:block;color:#7a4a2c;font-size:14px}.ev b{font:400 19px/1.35 var(--serif)}.ev.on{outline:4px solid var(--gold)}.ev.bad{outline:4px solid #d23a30}
 .sus{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:10px 0 16px}.ph{position:relative;background:#f5ecd6;color:var(--ink);padding:5px 5px 7px;box-shadow:0 5px 12px #000a;text-align:center;font-size:14px;line-height:1.3}.ph:nth-child(3n+1){rotate:-1.3deg}.ph:nth-child(3n){rotate:1.2deg}.ph .im{height:82px;overflow:hidden;background:linear-gradient(#3b4c80,#171c3c);display:block;position:relative}.ph .im img{position:absolute;height:128px;left:50%;top:0;transform:translateX(-50%)}.ph strong{display:block;font:400 18px/1.25 var(--serif);margin-top:3px}.ph span.a{display:block;font-weight:700;color:#1d4c9e}.ph.out .im img{filter:grayscale(1) brightness(.6)}.ph.out{background:#b9ab90}.ph.out .im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,#0000 47%,#d23a30 47% 53%,#0000 53%),linear-gradient(to top left,#0000 47%,#d23a30 47% 53%,#0000 53%)}.ph.on{outline:4px solid var(--gold)}
@@ -201,7 +202,35 @@ const pairs=(n,hide)=>`<div class="pairs">${divs(n).filter(d=>d*d<=n).map((d,i)=
 
 /* 증언 만들기. lie=true면 거짓 증언.
    {say 말, ask 확인 질문, ans 정답(정수 또는 [분자,분모]), strict 기약분수만, unit, hint 그림, why 풀이, truth} */
+/* 두 칸짜리 답(시·분, cm·mm …): {u:[큰 단위, 작은 단위], v:[큰 수, 작은 수], k: 큰 단위 하나는 작은 단위 몇} */
+const two=(n,k,u)=>({u,k,v:[Math.floor(n/k),n%k]}), twoT=a=>a.v[0]?`${a.v[0]}${a.u[0]}${a.v[1]?` ${a.v[1]}${a.u[1]}`:''}`:`${a.v[1]}${a.u[1]}`;
+const clockT=n=>twoT(two(n,60,['시','분'])), spanT=n=>twoT(two(n,60,['시간','분'])), secT=n=>twoT(two(n,60,['분','초'])), mmT=n=>twoT(two(n,10,['cm','mm'])), mT=n=>twoT(two(n,1000,['km','m']));
+const jump=(...a)=>`<div class="jump">${a.map((x,i)=>`<span class="${i%2?'ar':''}">${x}</span>`).join('')}</div>`;
+const dial=(h,m)=>{const t=(a,r)=>{const q=a*Math.PI/180;return`${50+Math.sin(q)*r} ${50-Math.cos(q)*r}`};return`<svg class="clk" viewBox="0 0 100 100" role="img" aria-label="${h}시 ${m}분"><circle cx="50" cy="50" r="46" fill="#fffaf0" stroke="#2a1a14" stroke-width="4"/>${Array.from({length:12},(_,i)=>`<path d="M${t(i*30,36)}L${t(i*30,42)}" stroke="#2a1a14" stroke-width="3"/>`).join('')}<path d="M50 50L${t(h*30+m/2,21)}" stroke="#2a1a14" stroke-width="6" stroke-linecap="round"/><path d="M50 50L${t(m*6,33)}" stroke="#a92a24" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#2a1a14"/></svg>`};
 const GEN={
+ time:{
+  도착(v,d,lie){
+    const h=R(6,8),m=R(5,11)*5,g=60-m,k=d===1?g+R(1,6)*5:d===2?60*R(1,2)+g+R(1,5)*5:60*R(1,2)+R(g+1,58),s=h*60+m,t=s+k,bad=pick([t-60,t+10,t-10].filter(x=>x>s&&x<720)),c=lie?bad:t;
+    return{say:`가게에서 ${clockT(s)}에 나와서 집까지 ${spanT(k)} 걸렸어. 그러니까 ${clockT(c)}에 집에 있었지.`,ask:`${clockT(s)}에서 ${spanT(k)} 뒤는?`,ans:two(t,60,['시','분']),
+     hint:`<p>먼저 <b>${h+1}시</b>까지 가 봐요.</p>${jump(clockT(s),`${g}분`,`${h+1}시`,spanT(k-g),'□')}`,why:`${jump(clockT(s),`${g}분`,`${h+1}시`,spanT(k-g),`<b>${clockT(t)}</b>`)}60분이 모이면 1시간이에요.`}},
+  걸린시간(v,d,lie){
+    const h=R(6,8),m=R(4,11)*5,g=60-m,k=d===1?g+R(1,5)*5:d===2?60+g+R(1,5)*5:60*R(1,2)+R(g+1,57),s=h*60+m,t=s+k,c=lie?pick([k+10,k>70?k-60:k>20?k-10:k+15,k+(k>40?-5:5)]):k;
+    return{say:`${clockT(s)}부터 ${clockT(t)}까지 라디오를 들었어. 모두 ${spanT(c)} 동안 라디오 앞에 있었다고.`,ask:`${clockT(s)}부터 ${clockT(t)}까지는?`,ans:two(k,60,['시간','분']),
+     hint:jump(clockT(s),`${g}분`,`${h+1}시`,'□',clockT(t)),why:`${jump(clockT(s),`${g}분`,`${h+1}시`,spanT(k-g),clockT(t))}더하면 <b>${spanT(k)}</b>`}},
+  길이더하기(v,d,lie){
+    const A=R(d===1?3:12,d===1?9:38),a=R(3,9),B=R(d===1?2:11,d===1?8:35),b=R(11-a,9),x=A*10+a,y=B*10+b,t=x+y,c=lie?pick([t-10,t+10]):t;
+    return{say:`${mmT(x)}짜리 끈과 ${mmT(y)}짜리 끈을 겹치지 않게 이어서 상자를 묶었어. 이은 길이는 ${mmT(c)}야.`,ask:`${mmT(x)} + ${mmT(y)} = ?`,ans:two(t,10,['cm','mm']),
+     hint:`<p>mm끼리: ${a} + ${b} = <b>${a+b}</b> mm<br>10 mm는 몇 cm일까요?<br>cm끼리: ${A} + ${B} = ${A+B} cm</p>`,why:`${a} + ${b} = ${a+b} mm = 1 cm${a+b-10?` ${a+b-10} mm`:''}. ${A} + ${B} + 1 = ${A+B+1} cm이니 <b>${mmT(t)}</b>`}},
+  길이빼기(v,d,lie){
+    const A=R(4,9),B=R(1,A-2),b=R(4,9)*100+(d===3?R(1,9)*10:0),a=R(1,3)*100+(d===3?R(0,4)*10:0),x=A*1000+a,y=B*1000+b,t=x-y,c=lie?pick([t+1000,(A-B)*1000+(b-a)]):t;
+    return{say:`집에서 ${mT(x)} 떨어진 역까지 가는데 ${mT(y)}는 버스를 탔어. 나머지 ${mT(c)}는 걸었지.`,ask:`${mT(x)} − ${mT(y)} = ?`,ans:two(t,1000,['km','m']),
+     hint:`<p>${a} m에서 ${b} m를 뺄 수 없어요.<br>1 km를 1000 m로 바꾸면 ${mT(x)} = ${A-1} km <b>${1000+a} m</b></p>`,why:`${mT(x)} = ${A-1} km ${1000+a} m. ${1000+a} − ${b} = ${1000+a-b} m, ${A-1} − ${B} = ${A-1-B} km이니 <b>${mT(t)}</b>`}},
+  단위바꾸기(v,d,lie){
+    const q=d===1?0:R(0,1);if(q){const A=R(2,d+3),b=R(1,11)*5,t=A*60+b,c=lie?pick([A*100+b,t+60,t-60]):t;
+      return{say:`전화는 딱 ${secT(t)} 동안만 했어. 초로 바꾸면 ${c}초야.`,ask:`${secT(t)}는 몇 초?`,ans:t,unit:'초',hint:`<p>1분은 60초예요.<br>${A}분 = 60 × ${A} = □초</p>`,why:`${A}분은 60 × ${A} = ${A*60}초. ${A*60} + ${b} = <b>${t}초</b>. 100초가 아니라 60초가 1분이에요.`}}
+    const A=R(2,8),b=d===1?R(1,9)*100:R(1,9)*10+(d===3?R(1,9):0),t=A*1000+b,c=lie?(d===1?pick([A*100+b/10,t+1000]):A*100+b):t;
+    return{say:`배달하느라 ${mT(t)}를 걸었어. 모두 ${c}m를 걸은 거야.`,ask:`${mT(t)}는 몇 m?`,ans:t,unit:'m',hint:`<p>1 km = 1000 m<br>${A} km = □ m, 여기에 ${b} m를 더해요.</p>`,why:`${A} km = ${A*1000} m. ${A*1000} + ${b} = <b>${t} m</b>`}}
+ },
  mul:{
   곱(v,d,lie){
     const a=d===1?R(11,39)*10+R(1,9):R(112,489),b=d===1?R(2,9)*10:d===2?pick([12,13,14,16,17,23,24,26,28,32,35,37]):pick([34,36,43,47,52,58,64,69,73,78,86]),t=a*b,o=b%10,te=b-o;
@@ -274,6 +303,12 @@ const FD={1:[[2,3],[2,5],[3,4],[2,6],[4,8],[3,6]],2:[[4,6],[6,8],[6,9],[4,5],[8,
 function cmp(a,b,c,e,lie){const L=lcm(b,e);return{say:`피자 한 판에서 나는 ${FJ(fr(a,b),a,'을/를')}, 옆집은 ${FJ(fr(c,e),c,'을/를')} 먹었어. 내가 더 많이 먹었지.`,ask:`비교하려고 통분하면 ${fr(a,b)} = ${fr('□',L)}. □는?`,ans:a*L/b,after:`옆집은 ${fr(c*L/e,L)}`,hint:`${rowBar(fr(a,b),a,b)}${rowBar(fr(c,e),c,e,'c2')}<p>분모 ${b}에 ${WJ(L/b,'을/를')} 곱하면 ${L}. 분자에도 똑같이!</p>`,why:`${fr(a,b)} = ${fr(a*L/b,L)}, ${fr(c,e)} = ${fr(c*L/e,L)}. 분모가 같으면 분자를 비교해요.`}}
 
 const UNITS={
+ time:{name:'길이와 시간',grade:'3학년 1학기',place:'시계탑 광장',clueIntro:'현장에 떨어진 출퇴근 카드에 시각이 찍혀 있어요.',
+  attr:()=>R(96,129)*5,lab:a=>`${clockT(a)} 퇴근`,
+  clues(){const r=[];for(const k of[15,25,35,45,55,70,80])for(let T=525;T<=705;T+=15){const y=a=>`${clockT(a)}에 ${spanT(k)}을 더하면 ${clockT(a+k)}`;r.push({t:`퇴근 시각에 ${spanT(k)}을 더하면 ${clockT(T)}보다 늦다`,f:a=>a+k>T,y});r.push({t:`퇴근 시각에 ${spanT(k)}을 더하면 ${clockT(T)}보다 이르다`,f:a=>a+k<T,y})}
+   for(let k=35;k<=145;k+=10){const y=a=>`${clockT(a)}부터 11시까지 ${spanT(660-a)}`;r.push({t:`퇴근 시각부터 11시까지는 ${spanT(k)}보다 길다`,f:a=>660-a>k,y});r.push({t:`퇴근 시각부터 11시까지는 ${spanT(k)}보다 짧다`,f:a=>660-a<k,y})}return r},
+  learn:[['시각은 60분마다 넘어가요',`<div class="two">${dial(7,45)}<b>35분 뒤</b>${dial(8,20)}</div>${jump('7시 45분','15분','8시','20분','<b>8시 20분</b>')}<p>먼저 8시까지 15분을 가고, 남은 20분을 더 가요. 45 + 35 = 80이라고 ‘7시 80분’이라 하면 안 돼요. <b>60분이 1시간</b>이니까요.</p>`],
+   ['단위마다 넘어가는 수가 달라요','<div class="steps"><p>10 mm = <b>1 cm</b></p><p>1000 m = <b>1 km</b></p><p>60초 = <b>1분</b>, 60분 = <b>1시간</b></p></div><p>3 km 50 m는 350 m가 아니라 <b>3050 m</b>예요. 2분 15초는 215초가 아니라 <b>135초</b>예요. 수상한 주민은 이 수를 슬쩍 바꿔 말해요.</p>']]},
  mul:{name:'곱셈과 나눗셈',grade:'4학년 1학기',place:'빵집 골목',clueIntro:'현장에 주소가 찢긴 편지 봉투가 떨어져 있어요.',
   attr:()=>R(21,98),lab:a=>`${a}번지`,
   clues(){const r=[];for(let m=11;m<=25;m++){for(const k of[3,4,5,6,8,10].filter(k=>k<m-2)){r.push({t:`집 번호를 ${WJ(m,'으로/로')} 나누면 나머지가 ${k}보다 작다`,f:a=>a%m<k,y:a=>`${a} ÷ ${m} = ${Math.floor(a/m)} … ${a%m}`});r.push({t:`집 번호를 ${WJ(m,'으로/로')} 나누면 나머지가 ${k}보다 크다`,f:a=>a%m>k,y:a=>`${a} ÷ ${m} = ${Math.floor(a/m)} … ${a%m}`})}}
@@ -305,7 +340,8 @@ function testimony(unit,d,v,lie){ // 문제 유형이 골고루, 겹치지 않�
   const k=bag.k.pop();let t,i=0;do t=GEN[unit][k](v,d,lie);while(bag.seen.has(t.ask)&&++i<30);bag.seen.add(t.ask);
   t.truth=!lie;t.say=nb(t.say);t.why=nb(t.why);return t;
 }
-function checkValue(t,w,n,d){ // w 자연수, n 분자, d 분모 (문자열)
+function checkValue(t,w,n,d){
+  if(t.ans.u){if(!w&&!n)return null;return +w===t.ans.v[0]&&+n===t.ans.v[1]} // w 자연수, n 분자, d 분모 (문자열)
   if(Array.isArray(t.ans)){if(!w&&!n)return null;if((n===''||n==null)!==(d===''||d==null)||d==='0')return null;
     const N=n?+w*+d+ +n:+w,D=d?+d:1;if(t.strict)return N===t.ans[0]&&D===t.ans[1];return N*t.ans[1]===t.ans[0]*D}
   return w===''?null:+w===t.ans;
@@ -319,11 +355,11 @@ const CAST=[
  {k:'tiger',name:'호담',an:'호랑이',job:'정비소',item:'나사',u:'개',tr:['whisk']},{k:'rabbit',name:'토리',an:'토끼',job:'꽃집',item:'장미',u:'송이',tr:['whisk']},
  {k:'dragon',name:'용용',an:'용',job:'극장',item:'전구',u:'개',tr:['horn','whisk','scale']},{k:'snake',name:'스륵',an:'뱀',job:'서점',item:'책',u:'권',tr:['scale']},
  {k:'horse',name:'다각',an:'말',job:'우체국',item:'편지',u:'통',tr:['hoof']},{k:'sheep',name:'몽실',an:'양',job:'양복점',item:'단추',u:'개',tr:['horn','hoof']},
- {k:'monkey',name:'까불',an:'원숭이',job:'서커스',item:'풍선',u:'개',tr:[]},{k:'rooster',name:'꼬꼬',an:'닭',job:'시계방',item:'톱니',u:'개',tr:[]},
+ {k:'monkey',name:'까불',an:'원숭이',job:'서커스',item:'풍선',u:'개',tr:[]},{k:'rooster',name:'꼬꼬',an:'닭',job:'시계 가게',item:'톱니',u:'개',tr:[]},
  {k:'dog',name:'멍이',an:'개',job:'경비원',item:'열쇠',u:'개',tr:[]},{k:'pig',name:'꿀꿀',an:'돼지',job:'식당',item:'만두',u:'개',tr:['hoof']}];
 const TR={horn:'뿔',whisk:'긴 수염',hoof:'발굽',scale:'비늘'};
 const LV={1:{n:6,name:'첫 번째 밤',inc:4,facts:2,min:2,help:3,left:[3,5]},2:{n:8,name:'두 그림자',inc:5,facts:1,min:2,help:2,left:[5,7]},3:{n:10,name:'가장 긴 밤',inc:6,facts:1,min:2,help:1,left:[5,9]}};
-const negNum=t=>{const s=t.replace(/<[^>]*>/g,'');if(/배수도 .*배수도 아니다/.test(s))return t.replace('배수도','배수이거나').replace('배수도 아니다','배수다');if(/수가 아니다$/.test(s))return t.replace('수가 아니다','수다');if(/수다$/.test(s))return t.replace(/수다$/,'수가 아니다');return t.replace(/(크|작|많|적|높|낮)다(?=(<\/span>)?$)/,'$1지 않다')};
+const negNum=t=>{const s=t.replace(/<[^>]*>/g,'');if(/배수도 .*배수도 아니다/.test(s))return t.replace('배수도','배수이거나').replace('배수도 아니다','배수다');if(/수가 아니다$/.test(s))return t.replace('수가 아니다','수다');if(/수다$/.test(s))return t.replace(/수다$/,'수가 아니다');return t.replace(/(크|작|많|적|높|낮|늦|이르|길|짧)다(?=(<\/span>)?$)/,'$1지 않다')};
 /* 명제 p의 참값: 범인이 c일 때 */
 function truthOf(S,p,c){const v=S.v;switch(p.k){case'not':return c!==p.x;case'or':return c===p.x||c===p.y;case'tr':return CAST[v[c].id].tr.includes(p.t)===p.on;case'num':return v[c].hit[p.n]===p.on;case'liar':return!truthOf(S,v[p.x].p,c);case'honest':return truthOf(S,v[p.x].p,c);case'cnt':return v.filter(o=>!truthOf(S,o.p,c)).length===p.n;case'gone':return c!==p.x}}
 function textOf(S,p,neg,talk){const n=i=>CAST[S.v[i].id].name,U=S.nums;let s;switch(p.k){
@@ -333,7 +369,7 @@ function textOf(S,p,neg,talk){const n=i=>CAST[S.v[i].id].name,U=S.nums;let s;swi
   case'num':s=`범인의 ${p.on!==!!neg?U[p.n].t:U[p.n].neg}`;break;
   case'liar':s=`${n(p.x)}의 증언은 ${neg?'참말':'거짓말'}이다`;break;case'honest':s=`${n(p.x)}의 증언은 ${neg?'거짓말':'참말'}이다`;break;
   case'cnt':s=`거짓말한 주민은 모두 ${p.n}명이다`}
-  return talk?s.replace(/이다$/,'이야').replace(/니다$/,'니야').replace(/있다$/,'있어').replace(/없다$/,'없어').replace(/수다$/,'수야').replace(/지 않다/,'지 않아').replace(/크다/,'커').replace(/작다/,'작아').replace(/많다/,'많아').replace(/적다/,'적어').replace(/높다/,'높아').replace(/낮다/,'낮아'):s}
+  return talk?s.replace(/이다$/,'이야').replace(/니다$/,'니야').replace(/있다$/,'있어').replace(/없다$/,'없어').replace(/수다$/,'수야').replace(/지 않다/,'지 않아').replace(/크다/,'커').replace(/작다/,'작아').replace(/많다/,'많아').replace(/적다/,'적어').replace(/높다/,'높아').replace(/낮다/,'낮아').replace(/늦다/,'늦어').replace(/이르다/,'일러').replace(/길다/,'길어').replace(/짧다/,'짧아'):s}
 /* 후보: 확인한 카드(사실·증언)와 모순이 없는 주민 */
 const cardOK=(S,k,c)=>k.f!=null?truthOf(S,S.facts[k.f],c):truthOf(S,S.v[k.v].p,c)===k.t;
 const cands=(S,cards)=>S.v.map((_,i)=>i).filter(c=>cards.every(k=>cardOK(S,k,c)));
@@ -377,12 +413,13 @@ function makeCase(unit,lv,opt={}){
   return null;
 }
 /* 사건 번호 여섯 자리: 단원 1자리 + 단계 1자리 + 네 자리. 같은 번호면 어느 기기에서나 같은 사건 */
-const UK=['mul','fac','fr','ra'];
-function readNo(t){const m=/^([1-4])([1-3])(\d{4})$/.exec(String(t).replace(/\D/g,''));return m?{unit:UK[m[1]-1],lv:+m[2],no:m[0]}:null}
+const UK=['mul','fac','fr','ra','time'];
+function readNo(t){const m=/^([1-5])([1-3])(\d{4})$/.exec(String(t).replace(/\D/g,''));return m?{unit:UK[m[1]-1],lv:+m[2],no:m[0]}:null}
 const newNo=(u,l)=>`${UK.indexOf(u)+1}${l}${1000+Math.floor(Math.random()*9000)}`;
 function caseByNo(no){const q=readNo(no),old=Math.random;let a=+no;bag={};Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   try{const S=makeCase(q.unit,q.lv);if(S)S.no=no;return S}finally{Math.random=old}}
 const STORY={
+ time:[['사라진 손목시계','시계 가게에서 가장 오래된 손목시계가 없어졌다.'],['마지막 열차의 가방','막차가 떠난 뒤 역 보관함의 가방이 없어졌다.'],['열두 번 울린 종','종이 열두 번 울리는 사이 박물관의 왕관이 사라졌다.']],
  mul:[['사라진 황금 빵틀','백 년 된 빵집의 황금 빵틀이 하룻밤 새 없어졌다.'],['창고의 발자국','식료품점 창고가 밤사이 텅 비었다.'],['멈춘 시계탑','거리의 시간을 알려 주던 시계탑의 큰 톱니가 뽑혀 나갔다.']],
  fac:[['찢어진 초대장','극장 개막식 초대장이 모두 찢긴 채 발견됐다.'],['은행의 빈 금고','거리 은행의 금고가 소리 없이 비었다.'],['열두 개의 열쇠','경비원의 열쇠 꾸러미가 감쪽같이 사라졌다.']],
  fr:[['빗속의 자동차','비 오는 밤, 보석 가방을 실은 차 한 대가 달아났다.'],['반쪽짜리 지도','비밀 통로가 그려진 지도의 반쪽이 찢겨 나갔다.'],['불 꺼진 파티','파티장의 불이 꺼진 사이 목걸이가 사라졌다.']],
@@ -601,14 +638,14 @@ async function verdict(id,t){ov.innerHTML='';put(`<div class="who ${t.truth?'':'
 async function explain(t,x){sfx('no');over(`<div class="dim"><div class="sheet paper"><h2>풀이를 함께 볼까요?</h2><div class="ask">${t.ask}</div><div class="hint">${t.why}</div><p>${x}</p><div style="text-align:center"><button class="btn r" data-v="1">다시 조사하기</button></div></div></div>`);await choose();ov.innerHTML=''}
 /* 계산 → 참·거짓 판정. 두 번 틀리면 false */
 let calcKey=null;
-function solve(t,name){return new Promise(done=>{const F=Array.isArray(t.ans),val=F?['','','']:[''];let sel=F?1:0,tries=0,hint=false,msg='';if(calcKey)removeEventListener('keydown',calcKey);
+function solve(t,name){return new Promise(done=>{const T=t.ans.u,F=Array.isArray(t.ans),val=F?['','','']:T?['','']:[''];let sel=F?1:0,tries=0,hint=false,msg='';if(calcKey)removeEventListener('keydown',calcKey);
   const fin=r=>{removeEventListener('keydown',calcKey);calcKey=null;done(r)},bx=(i,l)=>`<button class="bx ${sel===i?'on':''}" data-b="${i}" aria-label="${l} 칸">${val[i]||(F?`<em>${l}</em>`:'')}</button>`;
-  const draw=()=>{over(`<div class="dim"><div class="sheet paper" ${msg||hint||val.some(x=>x)?'style="animation:none"':''}><h3>${name}의 수 증언</h3><p>${t.say}</p><div class="ask">${t.ask}</div><div class="boxes">${F?`${t.strict?'':bx(0,'자연수')}<div class="frb">${bx(1,'분자')}<hr>${bx(2,'분모')}</div>`:bx(0,'답')+(t.unit||'')}</div>${msg?`<p class="msg" role="status">${msg}</p>`:''}${hint?`<div class="hint">${t.hint}</div>`:''}<div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-n="${n}">${n}</button>`).join('')}<button class="t" data-n="d">지움</button><button class="t" data-n="h">도움</button></div><button class="btn r" data-n="ok" style="width:100%;margin-top:12px">계산 확인</button></div></div>`);on('[data-b]',b=>{sel=+b.dataset.b;draw()},ov);qa('[data-n]',ov).forEach(b=>b.onclick=()=>hit(b.dataset.n))};
+  const draw=()=>{over(`<div class="dim"><div class="sheet paper" ${msg||hint||val.some(x=>x)?'style="animation:none"':''}><h3>${name}의 수 증언</h3><p>${t.say}</p><div class="ask">${t.ask}</div><div class="boxes">${F?`${t.strict?'':bx(0,'자연수')}<div class="frb">${bx(1,'분자')}<hr>${bx(2,'분모')}</div>`:T?`${bx(0,T[0])}${T[0]}${bx(1,T[1])}${T[1]}`:bx(0,'답')+(t.unit||'')}</div>${msg?`<p class="msg" role="status">${msg}</p>`:''}${hint?`<div class="hint">${t.hint}</div>`:''}<div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-n="${n}">${n}</button>`).join('')}<button class="t" data-n="d">지움</button><button class="t" data-n="h">도움</button></div><button class="btn r" data-n="ok" style="width:100%;margin-top:12px">계산 확인</button></div></div>`);on('[data-b]',b=>{sel=+b.dataset.b;draw()},ov);qa('[data-n]',ov).forEach(b=>b.onclick=()=>hit(b.dataset.n))};
   const hit=k=>{if(k==='h'){hint=!hint;sfx('page');return draw()}if(k==='d'){val[sel]=val[sel].slice(0,-1);return draw()}if(k!=='ok'){if(val[sel].length<6)val[sel]=(val[sel]==='0'?'':val[sel])+k;sfx('tap');return draw()}
-    const c=checkValue(t,...(F?val:[val[0]]));if(c==null){msg='빈칸을 채워 주세요.';return draw()}if(c){sfx('page');return judge()}
-    sfx('no');if(++tries>1)return fin(false);msg=t.strict&&+val[1]*t.ans[1]===+val[2]*t.ans[0]?'크기는 같아요. 더 나눌 수 있는지 볼까요?':'다시 계산해 볼까요? 도움을 보세요.';hint=true;if(!F)val[0]='';draw()};
-  calcKey=e=>{if(e.target.tagName==='INPUT')return;if(/^\d$/.test(e.key))hit(e.key);else if(e.key==='Backspace')hit('d');else if(e.key==='Enter'){e.preventDefault();hit('ok')}else if(e.key==='Tab'&&F){e.preventDefault();sel=(sel+1)%3;if(t.strict&&!sel)sel=1;draw()}};addEventListener('keydown',calcKey);
-  const judge=()=>{removeEventListener('keydown',calcKey);over(`<div class="dim"><div class="sheet paper"><h3>${name}의 수 증언</h3><p>${t.say}</p><div class="ask">내 계산: ${F?(t.strict?fr(...t.ans):mix(...t.ans)):num(t.ans)+(t.unit||'')}${t.after?`<br>${t.after}`:''}</div><p style="text-align:center">증언과 맞나요?</p><div style="display:flex;gap:12px"><button class="btn" data-v="1" style="flex:1;min-height:70px;font-size:27px">참말</button><button class="btn r" data-v="0" style="flex:1;min-height:70px;font-size:27px">거짓말</button></div></div></div>`);choose().then(r=>{const truth=t.truth!=null?t.truth:judgeLocal(t);fin((r==='1')===truth)})};draw()})}
+    const c=checkValue(t,...(F||T?val:[val[0]]));if(c==null){msg='빈칸을 채워 주세요.';return draw()}if(c){sfx('page');return judge()}
+    sfx('no');if(++tries>1)return fin(false);msg=t.strict&&+val[1]*t.ans[1]===+val[2]*t.ans[0]?'크기는 같아요. 더 나눌 수 있는지 볼까요?':'다시 계산해 볼까요? 도움을 보세요.';if(T&&+val[1]>=t.ans.k)msg=`${t.ans.k}${T[1]}${J(T[1],'은/는')} 1${WJ(T[0],'이에요/예요')}. 다시 나눠 볼까요?`;hint=true;if(!F&&!T)val[0]='';draw()};
+  calcKey=e=>{if(e.target.tagName==='INPUT')return;if(/^\d$/.test(e.key))hit(e.key);else if(e.key==='Backspace')hit('d');else if(e.key==='Enter'){e.preventDefault();hit('ok')}else if(e.key==='Tab'&&(F||T)){e.preventDefault();sel=(sel+1)%val.length;if(t.strict&&!sel)sel=1;draw()}};addEventListener('keydown',calcKey);
+  const judge=()=>{removeEventListener('keydown',calcKey);over(`<div class="dim"><div class="sheet paper"><h3>${name}의 수 증언</h3><p>${t.say}</p><div class="ask">내 계산: ${F?(t.strict?fr(...t.ans):mix(...t.ans)):T?twoT(t.ans):num(t.ans)+(t.unit||'')}${t.after?`<br>${t.after}`:''}</div><p style="text-align:center">증언과 맞나요?</p><div style="display:flex;gap:12px"><button class="btn" data-v="1" style="flex:1;min-height:70px;font-size:27px">참말</button><button class="btn r" data-v="0" style="flex:1;min-height:70px;font-size:27px">거짓말</button></div></div></div>`);choose().then(r=>{const truth=t.truth!=null?t.truth:judgeLocal(t);fin((r==='1')===truth)})};draw()})}
 let judgeLocal=()=>true;
 const trs=v=>CAST[v.id].tr.map(t=>TR[t]).join(', ')||'특징 없음';
 const photo=(v,i,cls='')=>`<button class="ph ${cls}" data-i="${i}"><span class="im"><img alt="" src="${pic(v.id)}"></span><strong>${CAST[v.id].name}</strong><span class="a">${lab(v).replace('자동차 ','')}</span>${trs(v)}</button>`;
